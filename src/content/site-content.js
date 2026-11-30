@@ -17,8 +17,7 @@ export const englishSiteContent = {
     heroAction: 'Explore products',
     heroSubtitle: 'Precision-engineered films for print, wrap and protection.',
     heroVideoLabel: 'SO-FINE manufacturing facility',
-    companyVideoLabel: 'SO-FINE factory aerial view',
-    companyVideoCaption: 'SO-FINE factory / aerial view',
+    companyImageAlt: 'SO-FINE factory facade',
     materialKicker: 'MATERIAL IN CONTEXT',
     materialTitle: 'Surfaces for\nevery scale.',
     materialItems: [
@@ -46,8 +45,8 @@ export const englishSiteContent = {
       { name: 'Rooted in Industry', description: 'Two decades of focused experience in product innovation, formula development, close track of evolving market demands, customer-oriented technical services.' },
       { name: 'R&D and Quality Control', description: 'Dedicated in-house technical capabilities, standardized quality-management procedures minimize variation and ensure consistent product performance.' },
       { name: 'A Frontrunner', description: 'The-first-of-its-kind cast vinyl production facilities in China, combine innovative material development, driving product iteration and delivering reliable solutions.' },
-      { name: 'Application Expertise', description: 'Deliver tailored recommendation to maximize product performance, parameter optimization. Offers comprehensive support across the whole value chain.' },
-      { name: 'Hands-on Technical Training', description: 'Film installation, wrapping skills, product knowledge, troubleshooting and best practice guidelines, dedicated to empower distributors, installers and partners.' }
+      { name: 'Application Expertise', description: 'Deliver tailored recommendations to maximize product performance, parameter optimization. Offer comprehensive support across the whole value chain.' },
+      { name: 'Hands-on Technical Training', description: 'Film installation, wrapping skills, product knowledge, troubleshooting and best practice guidelines, dedicated to empowering distributors, installers and partners.' }
     ]
   },
   company: {
@@ -90,7 +89,7 @@ export const englishSiteContent = {
       intro: 'Perforated printable film is made with selected raw materials and optimal adhesive formulation for vehicle, retail and building-glass graphics. Highly printable, easy to apply and remove without residue.',
       series: [
         { name: 'Monomeric PVC', description: 'Low initial tack for ease of application. Vibrant graphic visible from outside, clear outward view from the interior.' },
-        { name: 'Polymeric PVC', description: 'Excellent dimensional stability, resistant to shrinkage and deformationfor long-term outdoor application.' },
+        { name: 'Polymeric PVC', description: 'Excellent dimensional stability, resistant to shrinkage and deformation for long-term outdoor application.' },
         { name: 'Cast PVC', description: 'Highly-conformable flexible material for demanding application, available in dual color structure, white/white, white/black or black/black.' },
         { name: 'Perforated PET', description: 'PVC-free solution for long durability, environmentally friendly commitment. Available either with adhesive or without adhesive.' }
       ]
@@ -102,8 +101,8 @@ export const englishSiteContent = {
       series: [
         { name: 'Monomeric PVC', description: 'Ideal choice for short-medium term and point-of-purchase promotional applications. Let your creation stunning!' },
         { name: 'Polymeric PVC', description: 'All-round choice for a multitude of long-term digital print applications. Specialized air-egress\u00a0(bubble-free) technology ensures easy installation and no more bubbles and wrinkles.' },
-        { name: 'Super Transparent PVC Vinyl', description: 'Ultra clear film is perfect solution for graphic application on glass, makes your signage noticeably attractive while remains partially see-through.' },
-        { name: 'Super Glossy PVC Vinyl', description: 'Looking for a substrate to shine your creation? The vinyl is with surface glossiness up to xx (60), makes the graphic more vivid and gives maximum visual appeal.' }
+        { name: 'Super Transparent PVC Vinyl', description: 'Ultra clear film is perfect solution for graphic application on glass, makes your signage noticeably attractive while remaining partially see-through.' },
+        { name: 'Super Glossy PVC Vinyl', description: 'Looking for a substrate to shine your creation? The vinyl is with surface glossiness up to 80°, makes the graphic more vivid and gives maximum visual appeal.' }
       ]
     },
     'translucent-film': {
@@ -121,7 +120,7 @@ export const englishSiteContent = {
       intro: 'Automotive protection and finish films designed for scratch resistance, easy cleaning and a refined surface appearance.',
       series: [
         { name: 'Premium PPF', description: 'Glossy · Matte' },
-        { name: 'Econo PPF', description: 'Glossy · Matte' },
+        { name: 'Standard PPF', description: 'Glossy · Matte' },
         { name: 'Colored PPF', description: 'Solid Color · Metallic Finish · Carbon Fiber' }
       ],
       pendingInfo: 'Product information to be supplemented.'
@@ -133,7 +132,7 @@ export const englishSiteContent = {
       series: [
         { name: 'White Printable Film', description: 'Excellent dimensional stability, flexible 50mic thin cast PVC and air-release repositionable adhesive provides super conformability, perfectly fits compound curves, deep grooves and rivets.' },
         { name: 'Ultra Clear Printable Film', description: 'High performance ultra clear film enables stunning graphic design, decal effects. Unprinted areas preserve optical clarity and no need to cut around images.' },
-        { name: 'Reflective Printable Film', description: 'High retro-reflective stretchable film with optimized initial tack, super conformability fits compound curves, corners and rivets, enables partially or full vehicle wrap.' },
+        { name: 'Reflective Printable Film', description: 'High retro-reflective stretchable film with optimized initial tack, super conformability fits compound curves, corners and rivets, enables partially or full vehicle wraps.' },
         { name: 'Overlaminate Film', description: 'Optical clarity with low haze, true-to-original color reproduction, available in glossy, luster, matte finish. Excellent anti-yellowing performance protects printed graphic from fading under outdoor exposure.' }
       ]
     },
@@ -142,7 +141,7 @@ export const englishSiteContent = {
       eyebrow: 'AUTOFACE / POLYMERIC WRAP VINYL',
       intro: 'Polymeric PVC wrap and overlaminate films with dimensional stability for vehicle graphics and printed-surface protection.',
       series: [
-        { name: 'White Printable Film', description: 'Modified high-performance PVC vinyl with high-flexibility polymeric formula, lower shrinkage than standard calendared vinyl, perfectly for bus & commercial vehicle advertising, mid-term outdoor vehicle graphics.' },
+        { name: 'White Printable Film', description: 'Modified high-performance PVC vinyl with high-flexibility polymeric formula, lower shrinkage than standard calendared vinyl, ideal for bus and commercial vehicle advertising, mid-term outdoor vehicle graphics.' },
         { name: 'Overlaminate Film', description: 'Good flexibility & moderate conformability, fits gentle compound curves and rivets. Built-in UV stabilizer to resist ink fading and yellowing. Available in glossy / matte finish.' }
       ]
     },
@@ -151,7 +150,7 @@ export const englishSiteContent = {
       eyebrow: 'AUTOFACE / SUPER CHROME FILM',
       intro: 'Individual classic colour wrap films with a metallic visual finish for automotive detailing.',
       series: [
-        { name: 'Super Chrome Film classic colours', description: 'Build-in colored chrome film in satin finish, delivers metallic reflection, iridescent color shifts with light angle. Made from cast PVC with very good dimensional stability, conforms to compound curves with heat.' },
+        { name: 'Super Chrome Film classic colours', description: 'Colored chrome with a satin finish, delivers metallic reflection, iridescent color shifts with light angle. Made from cast PVC with very good dimensional stability, conforms to compound curves with heat.' },
         { name: 'Printable Super Chrome Film', description: 'The stunning printable film is in mirror-chrome base finish, true metallic effect, optimal solution for customized car wrap.' }
       ]
     },
@@ -177,7 +176,7 @@ export const englishSiteContent = {
       eyebrow: 'SO-FINE / WALL DECALS SELF-ADHESIVE MATERIAL',
       intro: 'Decorative self-adhesive wall-covering materials that conform around 90° corners without lifting, provide a customized and unique touch to any space.',
       series: [
-        { name: 'PVC-Coated Polyester Fabric', description: 'Universal ink compatible, 250gsm PVC-coated polyester fabric with textureed surface finish suitable for wall, floor and carpet application.' },
+        { name: 'PVC-Coated Polyester Fabric', description: 'Universal ink compatible, 250gsm PVC-coated polyester fabric with textured surface finish suitable for wall, floor and carpet application.' },
         { name: '100% Polyester', description: '115gsm printable polyester fabric with textile structure, high-tack removable adhesive, alternative to traditional paint, wall paper renovation.' }
       ]
     },
@@ -202,7 +201,7 @@ export const englishSiteContent = {
     made: 'Made to',
     perform: 'perform.',
     back: 'Back to products',
-    allFamilies: 'All product families',
+    allFamilies: 'All products',
     view: 'View model',
     request: 'Request a quote',
     familyCountLabel: 'FAMILIES',

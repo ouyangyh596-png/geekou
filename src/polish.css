@@ -273,8 +273,8 @@ p { line-height:1.6; }
 /* Factory */
 .statement::after { background:rgba(11,31,58,.6); }
 .company-evidence { margin:0; transform:none; z-index:auto; }
-.company-evidence-video { position:absolute; inset:0; }
-.company-evidence figcaption { position:absolute; z-index:2; bottom:24px; right:32px; left:auto; color:rgba(255,255,255,.7); opacity:1; font-size:12px; letter-spacing:.12em; }
+.company-evidence img { position:absolute; inset:0; }
+
 .statement-heading { display:block; }
 .statement-heading .kicker { padding-top:0; }
 .factory-panel { width:min(100%,760px); padding:32px; background:rgba(11,31,58,.7); border-radius:16px; }
@@ -658,7 +658,14 @@ html[lang="zh"] :is(.home-page,.category-page) :is(.statement-copy p,.tech-card 
 /* Final bounded copy arrangement and display-box correction. */
 .home-page .tvc-showcase .tvc-copy h2 { line-height:1.25; }
 .home-page .tvc-subtitle { white-space:pre-line; }
-.home-page .tech-card:last-child p { max-width:calc((100% - 90px) / 2); }
-@media(max-width:800px) { .home-page .tech-card:last-child p { max-width:100%; } }
+.home-page .tech-card:last-child p { max-width:none; }
+
 
 html[lang="zh"] .home-page .tvc-showcase .tvc-copy h2, html[lang="zh"] .home-page .landing h1.landing-title { line-height:1.4; }
+
+/* November preview corrections: use the existing headline family and card edge. */
+.home-page .ppf-brand-title em, html[lang="zh"] .home-page .ppf-brand-title em { font-family:var(--font-display); font-weight:600; font-style:normal; letter-spacing:inherit; }
+.category-back a { display:inline-flex; align-items:center; padding-block:8px; text-decoration:underline; text-decoration-color:transparent; text-underline-offset:5px; transition:color .18s ease, text-decoration-color .18s ease, transform .18s ease; }
+.category-back a:hover, .category-back a:focus-visible { color:var(--colour-navy); text-decoration-color:currentColor; }
+.category-back a:active { transform:translateY(1px); }
+@media(prefers-reduced-motion:reduce) { .category-back a { transition:none; } .category-back a:active { transform:none; } }

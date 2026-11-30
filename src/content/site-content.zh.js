@@ -24,8 +24,7 @@ export const chineseSiteContent = {
     "heroAction": "探索产品",
     "heroSubtitle": "精密制造的薄膜材料，服务于印刷、车身改色与表面防护。",
     "heroVideoLabel": "SO-FINE 制造工厂",
-    "companyVideoLabel": "SO-FINE 工厂航拍",
-    "companyVideoCaption": "SO-FINE 工厂 / 航拍",
+    "companyImageAlt": "SO-FINE 工厂外观",
     "materialKicker": "材料应用",
     "materialTitle": "不同尺度，\n皆有适用表面。",
     "materialItems": [
@@ -85,7 +84,7 @@ export const chineseSiteContent = {
       },
       {
         "name": "Hands-on Technical Training",
-        "description": "Film installation, wrapping skills, product knowledge, troubleshooting and best practice guidelines, dedicated to empower distributors, installers and partners."
+        "description": "Film installation, wrapping skills, product knowledge, troubleshooting and best practice guidelines, dedicated to empowering distributors, installers and partners."
       }
     ]
   },
@@ -132,7 +131,7 @@ export const chineseSiteContent = {
     "made": "为性能而",
     "perform": "打造。",
     "back": "返回产品",
-    "allFamilies": "全部产品系列",
+    "allFamilies": "全部产品",
     "view": "查看型号",
     "request": "询价",
     "familyCountLabel": "个系列",
@@ -267,7 +266,7 @@ export const chineseSiteContent = {
           "name": "卓越PPF",
           "description": "亮光 · 哑光"
         },
-        { "name": "经济PPF", "description": "亮光 · 哑光" },
+        { "name": "标准PPF", "description": "亮光 · 哑光" },
         { "name": "彩色PPF", "description": "纯色 · 金属效果 · 碳纤维" }
       ],
       "pendingInfo": "产品资料待补充。"

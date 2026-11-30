@@ -8,7 +8,7 @@ const expectedClassicColours = new Map([
   ['burgundy-red', '#640000'],
   ['bronze-copper', '#34270F'],
   ['dark-green', '#003816'],
-  ['dark-blue', '#2A3655'],
+  ['dark-blue', '#1D3572'],
   ['rose-gold', '#80564D'],
   ['silver', '#B4B4B4'],
   ['tungsten-steel', '#646464'],

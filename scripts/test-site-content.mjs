@@ -57,11 +57,11 @@ assert.deepEqual(englishSiteContent.technology, {
   title: 'Precision is\nthe foundation.',
   introduction: 'Every layer is considered — from selected raw materials to final inspection.',
   capabilities: [
-    { name: 'Rooted in Industry', description: 'Two decades of focused experience in product innovation, formula development, close track of evolving market demands, customer-oriented technical services' },
-    { name: 'R&D and Quality Control', description: 'Dedicated in-house technical capabilities, standardized quality-management procedures minimize variation and ensure consistent product performance' },
-    { name: 'A Frontrunner', description: 'The-first-of-its-kind cast vinyl production facilities in China, combine innovative material development, driving product iteration and delivering reliable solutions' },
-    { name: 'Application Expertise', description: 'Deliver tailored recommendation to maximize product performance, parameter optimization. Offers comprehensive support across the whole value chain' },
-    { name: 'Hands-on Technical Training', description: 'Film installation, wrapping skills, product knowledge, troubleshooting and best practice guidelines, dedicated to empower distributors, installers and partners' }
+    { name: 'Rooted in Industry', description: 'Two decades of focused experience in product innovation, formula development, close track of evolving market demands, customer-oriented technical services.' },
+    { name: 'R&D and Quality Control', description: 'Dedicated in-house technical capabilities, standardized quality-management procedures minimize variation and ensure consistent product performance.' },
+    { name: 'A Frontrunner', description: 'The-first-of-its-kind cast vinyl production facilities in China, combine innovative material development, driving product iteration and delivering reliable solutions.' },
+    { name: 'Application Expertise', description: 'Deliver tailored recommendations to maximize product performance, parameter optimization. Offer comprehensive support across the whole value chain.' },
+    { name: 'Hands-on Technical Training', description: 'Film installation, wrapping skills, product knowledge, troubleshooting and best practice guidelines, dedicated to empowering distributors, installers and partners.' }
   ]
 })
 assert.deepEqual(englishSiteContent.company.paragraphs, [
@@ -79,7 +79,7 @@ assert.deepEqual(
   englishSiteContent.categories['one-way-vision'].series,
   [
     { name: 'Monomeric PVC', description: 'Low initial tack for ease of application. Vibrant graphic visible from outside, clear outward view from the interior.' },
-    { name: 'Polymeric PVC', description: 'Excellent dimensional stability, resistant to shrinkage and deformationfor long-term outdoor application.' },
+    { name: 'Polymeric PVC', description: 'Excellent dimensional stability, resistant to shrinkage and deformation for long-term outdoor application.' },
     { name: 'Cast PVC', description: 'Highly-conformable flexible material for demanding application, available in dual color structure, white/white, white/black or black/black.' },
     { name: 'Perforated PET', description: 'PVC-free solution for long durability, environmentally friendly commitment. Available either with adhesive or without adhesive.' }
   ]
@@ -93,8 +93,8 @@ assert.deepEqual(
   [
     { name: 'Monomeric PVC', description: 'Ideal choice for short-medium term and point-of-purchase promotional applications. Let your creation stunning!' },
     { name: 'Polymeric PVC', description: 'All-round choice for a multitude of long-term digital print applications. Specialized air-egress\u00a0(bubble-free) technology ensures easy installation and no more bubbles and wrinkles.' },
-    { name: 'Super Transparent PVC Vinyl', description: 'Ultra clear film is perfect solution for graphic application on glass, makes your signage noticeably attractive while remains partially see-through.' },
-    { name: 'Super Glossy PVC Vinyl', description: 'Looking for a substrate to shine your creation? The vinyl is with surface glossiness up to xx (60), makes the graphic more vivid and gives maximum visual appeal.' }
+    { name: 'Super Transparent PVC Vinyl', description: 'Ultra clear film is perfect solution for graphic application on glass, makes your signage noticeably attractive while remaining partially see-through.' },
+    { name: 'Super Glossy PVC Vinyl', description: 'Looking for a substrate to shine your creation? The vinyl is with surface glossiness up to 80°, makes the graphic more vivid and gives maximum visual appeal.' }
   ]
 )
 assert.equal(
@@ -128,7 +128,7 @@ assert.deepEqual(englishSiteContent.categories['cast-wrap-vinyl'].series, [
   },
   {
     name: 'Reflective Printable Film',
-    description: 'High retro-reflective stretchable film with optimized initial tack, super conformability fits compound curves, corners and rivets, enables partially or full vehicle wrap.'
+    description: 'High retro-reflective stretchable film with optimized initial tack, super conformability fits compound curves, corners and rivets, enables partially or full vehicle wraps.'
   },
   {
     name: 'Overlaminate Film',
@@ -139,7 +139,7 @@ assert.equal(englishSiteContent.categories['polymeric-wrap-vinyl'].displayName, 
 assert.deepEqual(englishSiteContent.categories['polymeric-wrap-vinyl'].series, [
   {
     name: 'White Printable Film',
-    description: 'Modified high-performance PVC vinyl with high-flexibility polymeric formula, lower shrinkage than standard calendared vinyl, perfectly for bus & commercial vehicle advertising, mid-term outdoor vehicle graphics.'
+    description: 'Modified high-performance PVC vinyl with high-flexibility polymeric formula, lower shrinkage than standard calendared vinyl, ideal for bus and commercial vehicle advertising, mid-term outdoor vehicle graphics.'
   },
   {
     name: 'Overlaminate Film',
@@ -150,7 +150,7 @@ assert.equal(englishSiteContent.categories['super-chrome-film'].displayName, 'Su
 assert.deepEqual(englishSiteContent.categories['super-chrome-film'].series, [
   {
     name: 'Super Chrome Film classic colours',
-    description: 'Build-in colored chrome film in satin finish, delivers metallic reflection, iridescent color shifts with light angle. Made from cast PVC with very good dimensional stability, conforms to compound curves with heat.'
+    description: 'Colored chrome with a satin finish, delivers metallic reflection, iridescent color shifts with light angle. Made from cast PVC with very good dimensional stability, conforms to compound curves with heat.'
   },
   {
     name: 'Printable Super Chrome Film',
@@ -169,7 +169,7 @@ assert.equal(
 assert.deepEqual(
   englishSiteContent.categories['wall-decals'].series,
   [
-    { name: 'PVC-Coated Polyester Fabric', description: 'Universal ink compatible, 250gsm PVC-coated polyester fabric with textureed surface finish suitable for wall, floor and carpet application.' },
+    { name: 'PVC-Coated Polyester Fabric', description: 'Universal ink compatible, 250gsm PVC-coated polyester fabric with textured surface finish suitable for wall, floor and carpet application.' },
     { name: '100% Polyester', description: '115gsm printable polyester fabric with textile structure, high-tack removable adhesive, alternative to traditional paint, wall paper renovation.' }
   ]
 )

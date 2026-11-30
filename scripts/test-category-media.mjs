@@ -14,9 +14,9 @@ assert.match(catalog, /'decorative-film': 'Decorative Film'/, 'catalog includes 
 assert.match(catalog, /'decorative-film': 'High-performance self-adhesive vinyl designed for interior renovation, furniture upgrading, commercial space decoration and marine interior applications\.'/,
   'catalog includes the approved Decorative Film family description');
 assert.deepEqual(familyMedia['decorative-film'], {
-  hero: '/media/families/interior-wall-decals.webp',
-  preview: '/media/families/interior-wall-decals.webp',
-  alt: 'Interior bedroom with an installed botanical wall decal mural'
+  hero: '/media/families/decorative-film.webp',
+  preview: '/media/families/decorative-film.webp',
+  alt: 'Modern kitchen renovated with walnut wood-grain and Calacatta marble-effect decorative film on cabinets and island'
 });
 assert.equal(catalogProducts.some(product => product.category === 'decorative-film'), false, 'Decorative Film has no fabricated product record');
 
@@ -30,7 +30,7 @@ const decorativeFilmItems = catalogProducts.filter(product => product.category =
 assert.equal(decorativeFilmSlug, 'decorative-film', 'Decorative Film hash resolves to its category slug');
 assert.equal(decorativeFilmInfo.displayName, 'Decorative Film', 'Decorative Film route resolves its heading');
 assert.equal(decorativeFilmInfo.intro, 'High-performance self-adhesive vinyl designed for interior renovation, furniture upgrading, commercial space decoration and marine interior applications.', 'Decorative Film route resolves its approved copy');
-assert.equal(familyMedia[decorativeFilmSlug].hero, '/media/families/interior-wall-decals.webp', 'Decorative Film route resolves its shared family image');
+assert.equal(familyMedia[decorativeFilmSlug].hero, '/media/families/decorative-film.webp', 'Decorative Film route resolves its shared family image');
 assert.equal(decorativeFilmSeries, 'Decorative Film', 'Decorative Film route selects its sole series');
 assert.deepEqual(decorativeFilmItems, [], 'Decorative Film route has no product-table items');
 
@@ -91,7 +91,7 @@ for (const item of ppf) {
   assert.deepEqual(item.specs, [
     ['Finish', ['AF1880', 'AF1610'].includes(item.model) ? 'Glossy' : 'Matte'],
     ['Material', 'High-clarity TPU protection Film'],
-    ['Adhesive', 'Transparent Permanent'], ['Liner', 'PET liner Matte']
+    ['Adhesive', 'Transparent Permanent'], ['Liner', 'Matte PET liner']
   ]);
 }
 

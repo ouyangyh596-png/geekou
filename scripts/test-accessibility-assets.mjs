@@ -6,7 +6,7 @@ const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'ut
 
 assert.match(
   main,
-  /<h1 className="landing-title">\{content.home.heroTitle\}<\/h1>/,
+  /<h1 className="landing-title reveal headline-reveal">\{content.home.heroTitle\}<\/h1>/,
   'the complete visible hero heading must live in semantic markup'
 );
 assert.doesNotMatch(styles, /\.landing h1(?::after|::after)[^{]*\{[^}]*content\s*:/, 'CSS must not inject hero heading content');

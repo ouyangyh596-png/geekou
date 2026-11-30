@@ -174,19 +174,19 @@ export const catalogProducts = [
 
   product('ppf', 'premium', 'AF1880', [
     ['Finish', 'Glossy'], ['Material', 'High-clarity TPU protection Film'],
-    ['Adhesive', 'Transparent Permanent'], ['Liner', 'PET liner Matte']
+    ['Adhesive', 'Transparent Permanent'], ['Liner', 'Matte PET liner']
   ]),
   product('ppf', 'premium', 'AF1850', [
     ['Finish', 'Matte'], ['Material', 'High-clarity TPU protection Film'],
-    ['Adhesive', 'Transparent Permanent'], ['Liner', 'PET liner Matte']
+    ['Adhesive', 'Transparent Permanent'], ['Liner', 'Matte PET liner']
   ]),
   product('ppf', 'econo', 'AF1610', [
     ['Finish', 'Glossy'], ['Material', 'High-clarity TPU protection Film'],
-    ['Adhesive', 'Transparent Permanent'], ['Liner', 'PET liner Matte']
+    ['Adhesive', 'Transparent Permanent'], ['Liner', 'Matte PET liner']
   ]),
   product('ppf', 'econo', 'AF1650', [
     ['Finish', 'Matte'], ['Material', 'High-clarity TPU protection Film'],
-    ['Adhesive', 'Transparent Permanent'], ['Liner', 'PET liner Matte']
+    ['Adhesive', 'Transparent Permanent'], ['Liner', 'Matte PET liner']
   ]),
 
   wrap('cast-wrap-vinyl', 'SF5501', 'White Printable Film', '50 µm', 'Glossy', 'Light grey removable', 'Micro-embossed double PE-coated paper liner'),
