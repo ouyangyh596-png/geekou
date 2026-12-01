@@ -285,7 +285,7 @@ englishSiteContent.mediaAlts = {
   "self-adhesive-vinyl": "Large-format printed self-adhesive vinyl mural on a street hoarding, with vivid abstract color and tropical foliage",
   "translucent-film": "Backlit square lightbox on a dusk commercial facade, covered in solid matte cobalt-blue translucent film with the official SO-FINE® wordmark plotter-cut and glowing white through sharp hollowed edges",
   "ppf": "Close view of a dark blue car hood and fender protected by clear glossy paint protection film, with water beading on the surface",
-  "cast-wrap-vinyl": "Sports car with iridescent vinyl wrap",
+  "cast-wrap-vinyl": "McLaren with a glossy black, white and orange racing-livery wrap and the number 27",
   "polymeric-wrap-vinyl": "Black van with a V7-CLUB wrap displayed in an AUTOFACE showroom",
   "super-chrome-film": "Luxury sedan wrapped in satin champagne-gold super chrome film against a concrete architectural wall",
   "pvc-free-film": "Compact electric crossover wrapped in matte sage and sand PVC-free film beside contemporary architecture and greenery",

@@ -28,9 +28,9 @@ export const familyMedia = {
     alt: 'Close view of a dark blue car hood and fender protected by clear glossy paint protection film, with water beading on the surface'
   },
   'cast-wrap-vinyl': {
-    hero: '/media/families/cast-wrap-sports-car.webp',
-    preview: '/media/families/cast-wrap-sports-car.webp',
-    alt: 'Sports car with iridescent vinyl wrap'
+    hero: '/media/families/cast-wrap-mclaren-racing-livery.webp',
+    preview: '/media/families/cast-wrap-mclaren-racing-livery.webp',
+    alt: 'McLaren with a glossy black, white and orange racing-livery wrap and the number 27'
   },
   'polymeric-wrap-vinyl': {
     hero: '/media/families/polymeric-wrap-vinyl-v7-club.webp',
