@@ -67,7 +67,7 @@ export const englishSiteContent = {
     factoryName: 'ZHEJIANG SO-FINE SELF-ADHESIVE PRODUCTS CO., LTD.',
     factoryAddress: 'No. 5 Wufu Road, Tianzihu Modern Industrial Park, Anji County, Zhejiang, China',
     salesName: 'NINGBO SO-FINE IMPORT AND EXPORT CO., LTD.',
-    salesAddress: 'Block 66, No. 31 West Hongtang Road, Hongtang Town, Jiangbei District, Ningbo, Zhejiang, P.R. China 315033',
+    salesAddress: 'Block 66, No. 31 West Hongtang Road, Hongtang Town, Jiangbei District, Ningbo, Zhejiang, China 315033',
     telLabel: 'Tel',
     faxLabel: 'Fax',
     formKicker: 'PROJECT INQUIRY',
