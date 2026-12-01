@@ -24,12 +24,12 @@
 /* Clip only media. Never overflow/transform the PPF section or its sticky track. */
 .home-page.module-motion .tvc-showcase { overflow:clip; }
 .home-page.module-motion .landing-image { overflow:hidden; }
-.home-page.module-motion :is(.tvc-poster,.tvc-loop,.landing-video,.company-evidence-video,.company-evidence img) {
+.home-page.module-motion :is(.tvc-poster,.tvc-loop,.landing-video) {
   top:-40px; bottom:auto; height:calc(100% + 80px);
   transform:translate3d(0,var(--module-depth,0px),0);
   transition:none;
 }
 @media(prefers-reduced-motion:reduce) {
   .home-page.module-motion > section::before { opacity:0!important; }
-  .home-page.module-motion :is(.tvc-poster,.tvc-loop,.landing-video,.company-evidence-video,.company-evidence img) { transform:none!important; }
+  .home-page.module-motion :is(.tvc-poster,.tvc-loop,.landing-video) { transform:none!important; }
 }

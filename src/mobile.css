@@ -38,6 +38,11 @@
 .is-mobile .stack-card-content-interactive .stack-cta { margin-top:10px; }
 .is-mobile .stack-card-content-interactive .stack-index { display:none; }
 .is-mobile .contact-inner,.is-mobile .contact-layout,.is-mobile .factory-panel { min-width:0; }
+.is-mobile .home-page > .statement .statement-inner { padding-block:12px; }
+.is-mobile .factory-panel { padding:16px; max-height:100%; overflow:auto; }
+.is-mobile .home-page > .statement h2 { margin-block:8px 10px; font-size:clamp(22px,6vw,30px); }
+.is-mobile .home-page .statement-copy p,.is-mobile .company-layout .statement-copy p,.is-mobile .company-layout .statement-copy p:first-child { font-size:14px; line-height:1.45; margin-bottom:.45em; }
+
 .is-mobile .contact-information,.is-mobile .contact-company { overflow-wrap:anywhere; min-width:0; }
 @media (max-height:600px) {
   .is-mobile .ppf-sequence-sticky { padding:10px 0; }

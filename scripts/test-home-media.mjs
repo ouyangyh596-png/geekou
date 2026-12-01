@@ -49,6 +49,8 @@ assert.doesNotMatch(company, /<video|<figcaption|factory-aerial/);
 assert.ok(existsSync('public/media/home/so-fine-headquarters.webp'));
 assert.match(main,/factory-panel/); assert.doesNotMatch(main,/factory-metrics/);
 assert.match(css,/\.statement::after[^}]*rgba\(11,31,58,\.4\)/);
+assert.match(css,/\.home-page > \.statement\s*\{[^}]*aspect-ratio:1672 \/ 941/);
+assert.match(css,/\.company-evidence img\s*\{[^}]*object-fit:contain/);
 assert.match(css,/\.ppf-sequence-inner[^}]*grid-template-columns:1fr/);
 assert.match(css,/\.ppf-sequence-copy\.ppf-sequence-copy--top[^}]*opacity:1/);
 assert.match(ppf,/content.description/);

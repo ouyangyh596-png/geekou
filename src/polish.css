@@ -270,22 +270,29 @@ p { line-height:1.6; }
   .ppf-sequence-sticky { position:relative; height:auto; min-height:0; }
   .ppf-sequence-stage { height:auto; aspect-ratio:16/9; opacity:1; transform:none; }
 }
-/* Factory */
+/* Factory: size the block to the headquarters photo (1672/941) so nothing is cropped. */
+.home-page > .statement { padding-block:0; min-height:0; aspect-ratio:1672 / 941; overflow:hidden; }
 .statement::after { background:rgba(11,31,58,.4); }
-.company-evidence { margin:0; transform:none; z-index:auto; }
-.company-evidence img { position:absolute; inset:0; filter:saturate(.85); }
-.company-evidence:hover img { filter:saturate(1); }
+.company-evidence { position:absolute; inset:0; width:100%; height:100%; margin:0; aspect-ratio:auto; overflow:hidden; transform:none; z-index:auto; }
+.company-evidence img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center; filter:saturate(.85); transform:none; }
+.company-evidence:hover img { filter:saturate(1); transform:none; }
 
+.home-page > .statement .statement-inner { position:absolute; inset:0; display:flex; align-items:flex-start; padding-block:clamp(16px,5vw,72px); box-sizing:border-box; z-index:2; height:auto; }
 .statement-heading { display:block; }
 .statement-heading .kicker { padding-top:0; }
-.factory-panel { width:min(100%,760px); padding:32px; background:rgba(11,31,58,.7); border-radius:16px; }
+.factory-panel { width:min(100%,760px); max-height:100%; min-height:0; overflow:auto; padding:32px; background:rgba(11,31,58,.7); border-radius:16px; box-sizing:border-box; }
 .statement .kicker { color:white; }
 .statement h2 em { color:white; }
 .statement h2 .company-title-years { font-family:var(--font-display); font-style:normal; font-size:1em; line-height:inherit; letter-spacing:inherit; color:white; text-shadow:none; }
 .company-layout { min-height:0; }
 .company-layout .statement-copy { max-width:60ch; margin:0; padding:0; }
 .company-layout .statement-copy p,.company-layout .statement-copy p:first-child { max-width:60ch; font-size:17px; line-height:1.6; color:white; opacity:1; transform:none; }
-@media(max-width:800px) { .factory-panel { padding:24px; } }
+@media(max-width:800px) {
+  .home-page > .statement .statement-inner { padding-block:12px; }
+  .factory-panel { padding:16px; }
+  .home-page > .statement h2 { margin-block:8px 10px; font-size:clamp(22px,6vw,30px); }
+  .company-layout .statement-copy p,.company-layout .statement-copy p:first-child { font-size:14px; line-height:1.45; margin-bottom:.45em; }
+}
 /* Product carousel: ordinary document flow with bounded gesture capture. */
 .showcase-head { display:flex; align-items:end; justify-content:space-between; gap:48px; }
 .showcase-head>p { max-width:40ch; }
@@ -619,6 +626,12 @@ body, .home-page, .category-page {
   font-size:var(--type-body); font-weight:400; line-height:1.65; letter-spacing:0; max-width:60ch;
 }
 .home-page .tech-intro { font-size:var(--type-body); font-weight:400; line-height:1.65; }
+@media(max-width:800px) {
+  .home-page > .statement h2 { margin-block:8px 10px; font-size:clamp(22px,6vw,30px); }
+  .home-page .statement-copy p, .company-layout .statement-copy p, .company-layout .statement-copy p:first-child { font-size:14px; font-weight:400; line-height:1.45; }
+  html[lang="zh"] .home-page .statement-copy p { line-height:1.5; }
+}
+
 .home-page .stack-card-content small, .home-page .ppf-sequence-copy--top > p:not(.kicker),
 .category-page :is(.ppf-series-hint,.ppf-pending) {
   font-size:15px; font-weight:400; line-height:1.6;
