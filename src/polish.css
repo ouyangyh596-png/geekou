@@ -658,7 +658,8 @@ html[lang="zh"] :is(.home-page,.category-page) :is(.statement-copy p,.tech-card 
 /* Final bounded copy arrangement and display-box correction. */
 .home-page .tvc-showcase .tvc-copy h2 { line-height:1.25; }
 .home-page .tvc-subtitle { white-space:pre-line; }
-.home-page .tech-card:last-child p { max-width:none; }
+.home-page .tech-card:last-child p { max-width:calc((100% - 90px) / 2); }
+@media(max-width:800px) { .home-page .tech-card:last-child p { max-width:100%; } }
 
 
 html[lang="zh"] .home-page .tvc-showcase .tvc-copy h2, html[lang="zh"] .home-page .landing h1.landing-title { line-height:1.4; }
