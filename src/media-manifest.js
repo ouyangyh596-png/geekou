@@ -38,9 +38,9 @@ export const familyMedia = {
     alt: 'Black van with a V7-CLUB wrap displayed in an AUTOFACE showroom'
   },
   'super-chrome-film': {
-    hero: '/media/families/super-chrome-film.webp',
-    preview: '/media/families/super-chrome-film.webp',
-    alt: 'Luxury sedan wrapped in satin champagne-gold super chrome film against a concrete architectural wall'
+    hero: '/media/families/super-chrome-autoface-race.webp',
+    preview: '/media/families/super-chrome-autoface-race.webp',
+    alt: 'Race car with an AUTOFACE livery and number 886 on a track'
   },
   'pvc-free-film': {
     hero: '/media/families/pvc-free-film.webp',

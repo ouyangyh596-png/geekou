@@ -17,7 +17,7 @@ const reviewedFamilyAssets = {
   ppf: '/media/families/paint-protection-film-layers.webp',
   'cast-wrap-vinyl': '/media/families/cast-wrap-mclaren-racing-livery.webp',
   'polymeric-wrap-vinyl': '/media/families/polymeric-wrap-vinyl-v7-club.webp',
-  'super-chrome-film': '/media/families/car-wrapping-color-rolls.webp',
+  'super-chrome-film': '/media/families/super-chrome-autoface-race.webp',
   'pvc-free-film': '/media/families/overlaminate-protective-roll.webp',
   'cold-lamination': '/media/families/cold-lamination-laminator.webp',
   'wall-decals': '/media/families/interior-wall-decals.webp',

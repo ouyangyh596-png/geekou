@@ -287,7 +287,7 @@ englishSiteContent.mediaAlts = {
   "ppf": "Close view of a dark blue car hood and fender protected by clear glossy paint protection film, with water beading on the surface",
   "cast-wrap-vinyl": "McLaren with a glossy black, white and orange racing-livery wrap and the number 27",
   "polymeric-wrap-vinyl": "Black van with a V7-CLUB wrap displayed in an AUTOFACE showroom",
-  "super-chrome-film": "Luxury sedan wrapped in satin champagne-gold super chrome film against a concrete architectural wall",
+  "super-chrome-film": "Race car with an AUTOFACE livery and number 886 on a track",
   "pvc-free-film": "Compact electric crossover wrapped in matte sage and sand PVC-free film beside contemporary architecture and greenery",
   "cold-lamination": "Dry cold roll laminator applying film",
   "wall-decals": "Contemporary living room with a botanical wall-decal mural wrapping a 90-degree corner",
