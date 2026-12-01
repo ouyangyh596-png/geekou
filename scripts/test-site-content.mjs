@@ -59,7 +59,7 @@ assert.deepEqual(englishSiteContent.technology, {
   capabilities: [
     { name: 'Rooted in Industry', description: 'Two decades of focused experience in product innovation, formula development, close track of evolving market demands, customer-oriented technical services.' },
     { name: 'R&D and Quality Control', description: 'Dedicated in-house technical capabilities, standardized quality-management procedures minimize variation and ensure consistent product performance.' },
-    { name: 'A Frontrunner', description: 'The-first-of-its-kind cast vinyl production facilities in China, combine innovative material development, driving product iteration and delivering reliable solutions.' },
+    { name: 'A Frontrunner', description: 'The first-of-its-kind cast vinyl production facilities in China, combine innovative material development, driving product iteration and delivering reliable solutions.' },
     { name: 'Application Expertise', description: 'Deliver tailored recommendations to maximize product performance, parameter optimization. Offer comprehensive support across the whole value chain.' },
     { name: 'Hands-on Technical Training', description: 'Film installation, wrapping skills, product knowledge, troubleshooting and best practice guidelines, dedicated to empowering distributors, installers and partners.' }
   ]
@@ -211,7 +211,7 @@ for (const [modulePath, inlineCopy] of [
   }
 }
 assert.deepEqual(englishSiteContent.home.ppfSequence, {
-  layers: ['Self-Healing Top Coat', 'High-Clarity TPU', 'Adhesive', 'PET Liner'],
+  layers: ['Self-Healing Top Coat', 'High-Clarity TPU', 'Acrylic PSA', 'PET Liner'],
   layersLabel: 'Film layers',
   diagramDescription: 'Four protective film layers with curved surfaces, separating and closing as you scroll.',
   presentationLabel: 'PPF product motion presentation',

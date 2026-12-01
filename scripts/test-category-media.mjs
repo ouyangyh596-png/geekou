@@ -91,7 +91,7 @@ for (const item of ppf) {
   assert.deepEqual(item.specs, [
     ['Finish', ['AF1880', 'AF1610'].includes(item.model) ? 'Glossy' : 'Matte'],
     ['Material', 'High-clarity TPU protection Film'],
-    ['Adhesive', 'Transparent Permanent'], ['Liner', 'Matte PET liner']
+    ['Adhesive', 'Acrylic PSA'], ['Liner', 'Matte PET liner']
   ]);
 }
 

@@ -54,7 +54,7 @@ export const chineseSiteContent = {
       "layers": [
         "自修复面涂层",
         "高透明 TPU",
-        "胶粘层",
+        "Acrylic PSA",
         "PET 离型膜"
       ],
       "layersLabel": "薄膜分层",

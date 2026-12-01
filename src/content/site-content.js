@@ -264,7 +264,7 @@ Object.assign(englishSiteContent.home.ppfSequence, {
   "layers": [
     "Self-Healing Top Coat",
     "High-Clarity TPU",
-    "Adhesive",
+    "Acrylic PSA",
     "PET Liner"
   ],
   "layersLabel": "Film layers",
