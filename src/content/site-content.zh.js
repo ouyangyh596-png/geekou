@@ -83,8 +83,8 @@ export const chineseSiteContent = {
         "description": "为数码印刷、标识及汽车美容提供材料方案。"
       },
       {
-        "name": "Hands-on Technical Training",
-        "description": "Film installation, wrapping skills, product knowledge, troubleshooting and best practice guidelines, dedicated to empowering distributors, installers and partners."
+        "name": "实操技术培训",
+        "description": "贴膜安装、包覆技巧、产品知识、故障排查与最佳实践指南，致力于赋能经销商、安装商与合作伙伴。"
       }
     ]
   },
