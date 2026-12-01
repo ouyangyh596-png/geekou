@@ -186,6 +186,16 @@ export const englishSiteContent = {
       intro: 'High-performance self-adhesive vinyl designed for interior renovation, furniture upgrading, commercial space decoration and marine interior applications.',
       series: [
         { name: 'Decorative Film', description: 'High-performance self-adhesive vinyl designed for interior renovation, furniture upgrading, commercial space decoration and marine interior applications.' }
+      ],
+      materialsTitle: 'Materials',
+      specsTitle: 'Specifications',
+      applicationsTitle: 'Applications',
+      specColumns: ['Product structure', 'Specification'],
+      specs: [
+        { name: 'Face film', description: '120～150μm vinyl' },
+        { name: 'Adhesive', description: '30～45μm water-based, permanent' },
+        { name: 'Liner', description: 'Embossed 140gsm PE coated paper' },
+        { name: 'Roll width', description: '1.22m' }
       ]
     }
   },

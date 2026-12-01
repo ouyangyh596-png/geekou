@@ -6,15 +6,20 @@
 .decorative-application,.decorative-texture { margin:0; min-width:0; }
 .decorative-application img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:12px; background:#eeeae4; }
 .decorative-application figcaption { padding:14px 0 0; font-size:15px; line-height:1.5; font-weight:500; }
-.decorative-textures { margin-top:48px; padding-top:40px; border-top:1px solid var(--line); }
+.decorative-specs,.decorative-application-gallery { margin-top:48px; padding-top:40px; border-top:1px solid var(--line); }
 .decorative-texture { overflow:hidden; border:1px solid var(--line); border-radius:12px; background:#faf9f6; }
 .decorative-texture img { display:block; width:100%; height:auto; aspect-ratio:8/5; object-fit:cover; }
 .decorative-texture figcaption { padding:20px 22px; font-size:20px; line-height:1.3; letter-spacing:-.02em; }
+.decorative-spec-table { width:100%; border-collapse:collapse; }
+.decorative-spec-table th,.decorative-spec-table td { padding:16px 20px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+.decorative-spec-table thead th { background:#e4eef5; color:var(--muted); font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
+.decorative-spec-table tbody th { width:40%; color:var(--blue); font-weight:500; }
+.decorative-spec-table tbody td { color:#5b748a; font-weight:400; }
 @media(max-width:1000px) { .decorative-applications-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:600px) {
   .decorative-applications { padding-block:40px; }
   .decorative-applications-heading { display:block; margin-bottom:24px; }
   .decorative-applications-heading p { margin-top:12px; }
   .decorative-applications-grid,.decorative-textures { grid-template-columns:1fr; gap:24px; }
-  .decorative-textures { margin-top:32px; padding-top:32px; }
+  .decorative-specs,.decorative-application-gallery { margin-top:32px; padding-top:32px; }
 }

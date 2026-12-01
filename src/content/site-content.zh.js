@@ -382,6 +382,16 @@ export const chineseSiteContent = {
           "name": "装饰膜",
           "description": "用于室内翻新、家具升级、商业空间与船舶内饰的高性能自粘装饰膜。"
         }
+      ],
+      "materialsTitle": "材质",
+      "specsTitle": "参数",
+      "applicationsTitle": "应用场景",
+      "specColumns": ["产品结构", "规格"],
+      "specs": [
+        { "name": "面膜", "description": "120～150μm 乙烯基" },
+        { "name": "胶粘剂", "description": "30～45μm 水性、永久" },
+        { "name": "底纸", "description": "压纹 140gsm PE 涂布纸" },
+        { "name": "幅宽", "description": "1.22m" }
       ]
     }
   },
