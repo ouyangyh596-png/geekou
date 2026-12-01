@@ -401,7 +401,7 @@ export const chineseSiteContent = {
     "translucent-film": "黄昏商业建筑外墙上的方形背光灯箱，通体覆有钴蓝色哑光半透明刻字膜，镂空雕刻出官方 SO-FINE® 标识并纯白发光，边缘锐利干净",
     "ppf": "深蓝色车头盖与翼子板特写，表面为高光透明漆面保护膜，水珠均匀挂珠",
     "cast-wrap-vinyl": "覆有炫彩车身贴膜的跑车",
-    "polymeric-wrap-vinyl": "覆有青绿与沙色图形的聚合车身贴膜商用面包车",
+    "polymeric-wrap-vinyl": "AUTOFACE 展厅中覆有 V7-CLUB 贴膜的黑色面包车",
     "super-chrome-film": "停在混凝土建筑墙前、覆有缎面香槟金超级电镀膜的豪华轿车",
     "pvc-free-film": "停在现代建筑与绿植旁、覆有哑光鼠尾草绿与沙色无 PVC 贴膜的紧凑型跨界车",
     "cold-lamination": "正在覆膜的干式冷裱机",

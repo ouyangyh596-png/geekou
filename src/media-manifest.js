@@ -33,9 +33,9 @@ export const familyMedia = {
     alt: 'Sports car with iridescent vinyl wrap'
   },
   'polymeric-wrap-vinyl': {
-    hero: '/media/families/polymeric-wrap-vinyl.webp',
-    preview: '/media/families/polymeric-wrap-vinyl.webp',
-    alt: 'Commercial panel van wrapped in dimensionally stable polymeric vinyl with teal and sand graphic panels'
+    hero: '/media/families/polymeric-wrap-vinyl-v7-club.webp',
+    preview: '/media/families/polymeric-wrap-vinyl-v7-club.webp',
+    alt: 'Black van with a V7-CLUB wrap displayed in an AUTOFACE showroom'
   },
   'super-chrome-film': {
     hero: '/media/families/super-chrome-film.webp',

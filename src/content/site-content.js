@@ -286,7 +286,7 @@ englishSiteContent.mediaAlts = {
   "translucent-film": "Backlit square lightbox on a dusk commercial facade, covered in solid matte cobalt-blue translucent film with the official SO-FINE® wordmark plotter-cut and glowing white through sharp hollowed edges",
   "ppf": "Close view of a dark blue car hood and fender protected by clear glossy paint protection film, with water beading on the surface",
   "cast-wrap-vinyl": "Sports car with iridescent vinyl wrap",
-  "polymeric-wrap-vinyl": "Commercial panel van wrapped in dimensionally stable polymeric vinyl with teal and sand graphic panels",
+  "polymeric-wrap-vinyl": "Black van with a V7-CLUB wrap displayed in an AUTOFACE showroom",
   "super-chrome-film": "Luxury sedan wrapped in satin champagne-gold super chrome film against a concrete architectural wall",
   "pvc-free-film": "Compact electric crossover wrapped in matte sage and sand PVC-free film beside contemporary architecture and greenery",
   "cold-lamination": "Dry cold roll laminator applying film",

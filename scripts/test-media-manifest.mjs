@@ -16,7 +16,7 @@ const reviewedFamilyAssets = {
   'translucent-film': '/media/families/translucent-lightbox-application.webp',
   ppf: '/media/families/paint-protection-film-layers.webp',
   'cast-wrap-vinyl': '/media/families/cast-wrap-sports-car.webp',
-  'polymeric-wrap-vinyl': '/media/families/overlaminate-protective-roll.webp',
+  'polymeric-wrap-vinyl': '/media/families/polymeric-wrap-vinyl-v7-club.webp',
   'super-chrome-film': '/media/families/car-wrapping-color-rolls.webp',
   'pvc-free-film': '/media/families/overlaminate-protective-roll.webp',
   'cold-lamination': '/media/families/cold-lamination-laminator.webp',
