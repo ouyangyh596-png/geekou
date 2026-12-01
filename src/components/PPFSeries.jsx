@@ -15,7 +15,7 @@ export default function PPFSeries({ series }) {
   const cards = useRef([]);
   const items = catalogProducts.filter(product => product.category === 'ppf' && product.group === selected);
   const title = copy.series[seriesIds.indexOf(selected)].name;
-  const label = field => field === 'Adhesive' ? 'Acrylic PSA' : (content.specLabels[field] || field);
+  const label = field => content.specLabels[field] || field;
   const finish = value => lang === 'zh' ? (value === 'Glossy' ? '亮光' : '哑光') : value;
   const value = (item, field) => {
     const raw = item.specs.find(([key]) => key === field)[1];
