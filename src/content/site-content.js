@@ -288,7 +288,7 @@ englishSiteContent.mediaAlts = {
   "cast-wrap-vinyl": "McLaren with a glossy black, white and orange racing-livery wrap and the number 27",
   "polymeric-wrap-vinyl": "Black van with a V7-CLUB wrap displayed in an AUTOFACE showroom",
   "super-chrome-film": "Race car with an AUTOFACE livery and number 886 on a track",
-  "pvc-free-film": "Compact electric crossover wrapped in matte sage and sand PVC-free film beside contemporary architecture and greenery",
+  "pvc-free-film": "Tesla Model 3 with a three-color blue, cyan and orange graphic wrap driving on a highway",
   "cold-lamination": "Dry cold roll laminator applying film",
   "wall-decals": "Contemporary living room with a botanical wall-decal mural wrapping a 90-degree corner",
   "decorative-film": "Modern kitchen renovated with walnut wood-grain and Calacatta marble-effect decorative film on cabinets and island"

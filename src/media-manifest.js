@@ -43,9 +43,9 @@ export const familyMedia = {
     alt: 'Race car with an AUTOFACE livery and number 886 on a track'
   },
   'pvc-free-film': {
-    hero: '/media/families/pvc-free-film.webp',
-    preview: '/media/families/pvc-free-film.webp',
-    alt: 'Compact electric crossover wrapped in matte sage and sand PVC-free film beside contemporary architecture and greenery'
+    hero: '/media/families/pvc-free-model3-tricolor.webp',
+    preview: '/media/families/pvc-free-model3-tricolor.webp',
+    alt: 'Tesla Model 3 with a three-color blue, cyan and orange graphic wrap driving on a highway'
   },
   'cold-lamination': {
     hero: '/media/families/cold-lamination-laminator.webp',

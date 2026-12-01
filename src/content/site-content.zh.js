@@ -403,7 +403,7 @@ export const chineseSiteContent = {
     "cast-wrap-vinyl": "覆有黑、白、橙色赛道拉花贴膜、车号为 27 的迈凯伦跑车",
     "polymeric-wrap-vinyl": "AUTOFACE 展厅中覆有 V7-CLUB 贴膜的黑色面包车",
     "super-chrome-film": "赛道上覆有 AUTOFACE 赛车拉花、车号为 886 的赛车",
-    "pvc-free-film": "停在现代建筑与绿植旁、覆有哑光鼠尾草绿与沙色无 PVC 贴膜的紧凑型跨界车",
+    "pvc-free-film": "覆有蓝、青、橙三色图形贴膜、行驶在高速公路上的特斯拉 Model 3",
     "cold-lamination": "正在覆膜的干式冷裱机",
     "wall-decals": "当代客厅中贴有植物图案墙贴壁画，并贴合 90° 转角",
     "decorative-film": "以胡桃木纹与卡拉拉大理石效果装饰膜翻新的现代厨房，用于柜门与岛台"
