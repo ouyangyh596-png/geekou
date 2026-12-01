@@ -289,7 +289,7 @@ async function checkPreviewCatalogue(browser) {
     console.log(`PASS: ${language} Translucent series rows, four localized specs, no colours, card click-through and deep links`);
     const chromeUrl = `${origin}/#category=super-chrome-film`;
     const printableUrl = `${chromeUrl}&series=Printable%20Super%20Chrome%20Film`;
-    const printableTitle = language === 'zh' ? '可打印超亮光电镀车身膜' : 'Printable Super Chrome Film';
+    const printableTitle = language === 'zh' ? '可打印超级电镀膜' : 'Printable Super Chrome Film';
     const detailValues = [language === 'zh' ? '可打印超亮光电镀车身膜' : 'Printable Super Glossy Chrome Wrap Film'];
     const reducedLanguage = language;
     const assertPrintableDetail = async (language = reducedLanguage) => {
@@ -297,7 +297,7 @@ async function checkPreviewCatalogue(browser) {
         ? ['产品型号', '材料', '厚度', '表面效果', '胶粘剂', '底纸', '打印兼容性']
         : ['Product code', 'Material', 'Thickness', 'Finish', 'Adhesive', 'Liner', 'Print compatibility'];
       const detailValues = [language === 'zh' ? '可打印超亮光电镀车身膜' : 'Printable Super Glossy Chrome Wrap Film',
-        '100 µm', ...(language === 'zh' ? ['银色超亮光', '透明可移胶', '压纹哑光 PET 底膜'] : ['Silver super glossy', 'Transparent removable', 'Embossed Matte PET Liner']), 'SOL / ESOL / UV / Latex'];
+        '100 µm', ...(language === 'zh' ? ['银色超亮光', '透明可移胶', '压纹哑光 PET 离型膜'] : ['Silver super glossy', 'Transparent removable', 'Embossed Matte PET Liner']), 'SOL / ESOL / UV / Latex'];
       const table = reduced.locator('.product-spec-table');
       assert.deepEqual(await table.locator('thead th').allTextContents(), detailHeaders);
       assert.equal(await table.locator('tbody tr').count(), 1);

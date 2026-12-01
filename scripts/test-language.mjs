@@ -89,62 +89,62 @@ const colourways = [
   [
     "SF-9010",
     "Perforated White",
-    "白色双色膜"
+    "白色打孔双色膜"
   ],
   [
     "SF-9011",
     "Perforated Regal Red",
-    "皇家红双色膜"
+    "皇家红打孔双色膜"
   ],
   [
     "SF-9012",
     "Perforated Sultan Blue",
-    "苏丹蓝双色膜"
+    "苏丹蓝打孔双色膜"
   ],
   [
     "SF-9013",
     "Perforated Holly Green",
-    "冬青绿双色膜"
+    "冬青绿打孔双色膜"
   ],
   [
     "SF-9014",
     "Perforated Gold Nugget",
-    "金色双色膜"
+    "金色打孔双色膜"
   ],
   [
     "SF-9015",
     "Perforated Dark Blue",
-    "深蓝双色膜"
+    "深蓝打孔双色膜"
   ],
   [
     "SF-9016",
     "Perforated China Red",
-    "中国红双色膜"
+    "中国红打孔双色膜"
   ],
   [
     "SF-9017",
     "Perforated Cool Grey",
-    "冷灰双色膜"
+    "冷灰打孔双色膜"
   ],
   [
     "SF-9019",
     "Perforated Black",
-    "黑色双色膜"
+    "黑色打孔双色膜"
   ],
   [
     "SF-9020",
     "Perforated Gold Metallic",
-    "茅台金双色膜"
+    "茅台金打孔双色膜"
   ],
   [
     "SF-9021",
     "Perforated Deep Brown",
-    "棕色双色膜"
+    "棕色打孔双色膜"
   ],
   [
     "SF-9023",
     "Perforated Burgundy",
-    "酒红色双色膜"
+    "酒红色打孔双色膜"
   ]
 ];
 const sf9000 = catalogProducts.filter(item => item.group === 'SF9000 PERFORATED DUAL-COLOR FILM');
@@ -156,16 +156,16 @@ for (const [code, en, zh] of colourways) {
 }
 const expectedSpecs = {
   SF6000: [
-    ['Film', '膜材', 'Matte polymeric PVC', '哑光高分子 PVC'],
-    ['Film thickness', '膜厚', '3.2 mil (approx. 80 μm)', '约80 μm（3.2 mil）'],
+    ['Film', '膜材', 'Matte polymeric PVC', '哑光聚合 PVC'],
+    ['Film thickness', '膜厚', '3.2 mil (approx. 80 μm)', '约 80 μm（3.2 mil）'],
     ['Maximum width', '最大幅宽', '2.22 m', '2.22 米'],
-    ['Liner', '底膜', '75 μm PET', '75 μm PET']
+    ['Liner', '离型膜', '75 μm PET', '75 μm PET']
   ],
   'SF-9010': [
-    ['Film', '膜材', 'Dual color polymeric PVC', '高分子双色 PVC'],
+    ['Film', '膜材', 'Dual color polymeric PVC', '聚合双色 PVC'],
     ['Film thickness', '厚度', '180 mic', '180 μm'],
-    ['Perforation ratio', '开孔率', '20%', '20%'],
-    ['Liner', '底纸', '140 gsm PE coated paper', '140 g/m² PE 底纸']
+    ['Perforation ratio', '打孔率', '20%', '20%'],
+    ['Liner', '底纸', '140 gsm PE coated paper', '140 gsm PE 涂布底纸']
   ]
 };
 for (const [code, expected] of Object.entries(expectedSpecs)) {
@@ -198,7 +198,7 @@ for (const [key, en, zh] of [
   ['Material', 'Printable Super Glossy Chrome Wrap Film', '可打印超亮光电镀车身膜'],
   ['Finish', 'Silver super glossy', '银色超亮光'],
   ['Adhesive', 'Transparent removable', '透明可移胶'],
-  ['Liner', 'Embossed Matte PET Liner', '压纹哑光 PET 底膜'],
+  ['Liner', 'Embossed Matte PET Liner', '压纹哑光 PET 离型膜'],
   ['Thickness', '100 µm', '100 µm'],
   ['Print compatibility', 'SOL / ESOL / UV / Latex', 'SOL / ESOL / UV / Latex']
 ]) {
@@ -206,3 +206,42 @@ for (const [key, en, zh] of [
   assert.equal(specificationValue(printable, key, resolveContent('zh').specValues), zh);
 }
 console.log('PASS: Printable authentic EN/ZH values');
+
+const zhValues = resolveContent('zh').specValues;
+const allowedEnglish = /^(?:Acrylic PSA|TPU|PET|PVC|N\/A|SOL \/ ESOL \/ UV(?: \/ Latex)?|\d+(?:\.\d+)?\s*(?:µm|μm|mm|mil|gsm|%|m)|75\s*μm\s*PET)$/;
+const leftover = [];
+for (const item of catalogProducts) {
+  for (const [, value] of item.specs) {
+    const textValue = String(value).trim();
+    if (!textValue || allowedEnglish.test(textValue) || !/[A-Za-z]{3,}/.test(textValue)) continue;
+    const zh = zhValues[textValue];
+    if (!zh || zh === textValue) leftover.push(`${item.model}: ${textValue}`);
+  }
+  if (item.color) {
+    const zh = zhValues[item.color];
+    if (!zh || zh === item.color) leftover.push(`${item.model} Color: ${item.color}`);
+  }
+}
+assert.deepEqual(leftover, [], `Chinese specValues must cover visible catalog descriptions:\n${leftover.join('\n')}`);
+assert.equal(specificationValue(catalogProducts.find(item => item.model === 'AF1831'), 'Material', zhValues), 'TPU');
+assert.equal(specificationValue(catalogProducts.find(item => item.model === 'AF1831'), 'Finish', zhValues), '亮面');
+assert.equal(specificationValue(catalogProducts.find(item => item.model === 'AF1831'), 'Adhesive', zhValues), '浅灰可移胶');
+assert.equal(specificationValue(catalogProducts.find(item => item.model === 'AF1880'), 'Material', zhValues), '高清 TPU 保护膜');
+assert.equal(specificationValue(catalogProducts.find(item => item.model === 'AF1880'), 'Liner', zhValues), '哑光 PET 离型膜');
+assert.equal(specificationValue(catalogProducts.find(item => item.model === 'AF1880'), 'Adhesive', zhValues), 'Acrylic PSA');
+console.log('PASS: remaining catalog descriptions have Chinese specValues');
+
+for (const item of catalogProducts) {
+  if (['premium', 'econo', 'colored'].includes(item.group)) continue;
+  const seriesNames = englishSiteContent.categories[item.category].series.map(series => series.name);
+  assert.ok(seriesNames.includes(item.group), `${item.model} group ${item.group} must match an English series name`);
+}
+
+const { readFileSync } = await import('node:fs');
+const mainSource = readFileSync(new URL('../src/main.jsx', import.meta.url), 'utf8');
+assert.match(mainSource, /brochureSeries\['super-chrome-film'\]\.series\.some\(\(\[name\]\) => name === 'Super Chrome Film classic colours'\)/);
+assert.match(mainSource, /specificationValue\(item, column, content\.specValues\)/);
+assert.match(mainSource, /series: brochureSeries\[category\.slug\]\.series\.map/);
+assert.doesNotMatch(mainSource, /\['translucent-film', 'super-chrome-film'\]\.includes\(item\.category\) \? content\.specValues/);
+assert.doesNotMatch(mainSource, /selectedCategory\.info\.series\.some\(\(\[name\]\) => name === 'Super Chrome Film classic colours'\)/);
+console.log('PASS: series filter and homepage Cybertruck use language-stable English group keys');

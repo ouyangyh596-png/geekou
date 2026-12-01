@@ -30,7 +30,7 @@ assert.match(main, /<ProductShowcase/);
 console.log('TVC assets, playback policy, native modal and preserved section contracts passed');
 
 const { englishSiteContent } = await import('../src/content/site-content.js');
-assert.equal(englishSiteContent.home.tvc.title, 'Fine on Every Surface.');
+assert.equal(englishSiteContent.home.tvc.title, 'Fine on Every Surface');
 assert.equal(englishSiteContent.home.tvc.subtitle, 'Films for vehicles, public transit, retail POP, signs and interiors:\nProtect, Restyle and Refresh.');
 assert.match(component, /className="tvc-brand"[^\n]*alt="SO-FINE"/);
 assert.match(main, /<main ref=\{homeRef\} className=\{isMobile \? 'home-page is-mobile' : 'home-page'\}>\s*<Header \/>\s*<TvcShowcase/);

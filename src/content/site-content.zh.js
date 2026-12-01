@@ -14,7 +14,7 @@ export const chineseSiteContent = {
     "tvc": {
       "kicker": "SO-FINE / 品牌广告",
       "title": "每一面，都出色。",
-      "subtitle": "汽车、店面、标识与室内薄膜：保护、改色与焕新。",
+      "subtitle": "汽车、公共交通、零售 POP、标识与室内薄膜：保护、改色与焕新。",
       "watch": "观看完整广告",
       "filmTitle": "SO-FINE — 完整广告",
       "close": "关闭广告",
@@ -67,20 +67,20 @@ export const chineseSiteContent = {
     "introduction": "从原材料选择到最终检验，每一层都经过认真考量。",
     "capabilities": [
       {
-        "name": "成立于 2005 年",
-        "description": "深耕自粘材料领域二十年。"
+        "name": "植根行业",
+        "description": "二十年专注于产品创新、配方开发，密切跟踪不断变化的市场需求，并提供以客户为导向的技术服务。"
       },
       {
         "name": "研发与质量控制",
-        "description": "专门的实验室检测与严格管控的生产流程。"
+        "description": "依托内部专业技术能力与标准化质量管理流程，减少波动，确保产品性能稳定一致。"
       },
       {
-        "name": "一体化运营",
-        "description": "覆盖原料处理、涂布工艺、制造与服务。"
+        "name": "行业先行者",
+        "description": "拥有中国首创的铸塑乙烯基（cast vinyl）生产设施，结合创新材料开发，推动产品迭代并提供可靠方案。"
       },
       {
-        "name": "应用经验",
-        "description": "为数码印刷、标识及汽车美容提供材料方案。"
+        "name": "应用专业能力",
+        "description": "提供量身建议以发挥产品性能并优化参数，为整条价值链提供全面支持。"
       },
       {
         "name": "实操技术培训",
@@ -100,8 +100,8 @@ export const chineseSiteContent = {
     ]
   },
   "contact": {
-    "kicker": "让项目持续创造价值",
-    "title": "从一面\n表面开始。",
+    "kicker": "让它经久耐用。",
+    "title": "从表面\n开始。",
     "copyright": "版权所有。",
     "telLabel": "电话",
     "faxLabel": "传真",
@@ -154,7 +154,7 @@ export const chineseSiteContent = {
     "colourChoicesLabel": "经典颜色选项",
     "viewerLabel": "Cybertruck 交互式颜色预览",
     "loading": "正在加载 3D 预览…",
-    "loadingStudio": "正在加载印刷贴膜预览…",
+    "loadingStudio": "正在加载可打印贴膜预览…",
     "dragHint": "拖动旋转",
     "error": "无法加载 3D 预览。",
     "retry": "重试",
@@ -202,20 +202,20 @@ export const chineseSiteContent = {
       "intro": "提供不同厚度、表面、胶粘剂和底纸配置，适用于大幅面溶剂、弱溶剂、UV 与乳胶印刷。",
       "series": [
         {
-          "name": "单体PVC",
+          "name": "单体 PVC",
           "description": "适合短中期应用和销售点促销，让您的创意更出众！"
         },
         {
-          "name": "聚合PVC",
+          "name": "聚合 PVC",
           "description": "适用于多种长期数码印刷应用。专门的导气（无气泡）技术使安装更轻松，避免气泡与褶皱。"
         },
         {
-          "name": "超透明PVC膜",
+          "name": "超透明 PVC 膜",
           "description": "超透明薄膜适合玻璃图形应用，让标识醒目出众，同时保留部分透视效果。"
         },
         {
-          "name": "超亮光PVC膜",
-          "description": "希望您的创意更加出彩？薄膜表面光泽度高，使图形更鲜明，带来突出的视觉吸引力。"
+          "name": "超亮光 PVC 膜",
+          "description": "希望您的创意更加出彩？薄膜表面光泽度高达 80°，使图形更鲜明，带来突出的视觉吸引力。"
         }
       ]
     },
@@ -225,19 +225,19 @@ export const chineseSiteContent = {
       "intro": "采用精选原材料和优化胶粘剂配方的可打印打孔膜，适用于车辆、零售店及建筑玻璃图形。打印性能出色，易于施工，移除后无残胶。",
       "series": [
         {
-          "name": "单体PVC",
+          "name": "单体 PVC",
           "description": "低初粘力便于施工。外侧图形鲜明，内侧向外视野清晰。"
         },
         {
-          "name": "聚合PVC",
+          "name": "聚合 PVC",
           "description": "尺寸稳定性优异，可抵抗收缩与变形，适用于长期户外应用。"
         },
         {
-          "name": "铸塑PVC",
+          "name": "铸塑 PVC",
           "description": "高贴合性的柔韧材料，适用于严苛应用；提供白/白、白/黑或黑/黑双色结构。"
         },
         {
-          "name": "打孔PET",
+          "name": "打孔 PET",
           "description": "不含 PVC 的长效耐用方案，体现环保承诺。提供带胶与不带胶选项。"
         }
       ]
@@ -245,15 +245,15 @@ export const chineseSiteContent = {
     "translucent-film": {
       "displayName": "半透明灯膜",
       "eyebrow": "SO-FINE / 半透明灯膜",
-      "intro": "纯色 logo 雕刻膜与半透明灯箱刻字膜，用于刻字切割，不适用于打印。",
+      "intro": "用于刻绘 logo 与灯箱字的纯色半透明膜，不适用于打印。",
       "series": [
         {
           "name": "SF6000 系列",
           "description": "宽度可达 2.22 米，是全球首款无缝半透膜，适合干贴或湿贴。提供 5 年户外耐候质保。"
         },
         {
-          "name": "SF9000 带孔双色膜",
-          "description": "开孔率为 20% 的带孔双色膜，带来日夜双色视觉效果：自然日光下呈现一种颜色，夜间背光时呈现另一种颜色。"
+          "name": "SF9000 打孔双色膜",
+          "description": "打孔率为 20% 的打孔双色膜，带来日夜双色视觉效果：自然日光下呈现一种颜色，夜间背光时呈现另一种颜色。"
         }
       ]
     },
@@ -274,11 +274,11 @@ export const chineseSiteContent = {
     "cast-wrap-vinyl": {
       "displayName": "铸塑车身贴膜",
       "eyebrow": "AUTOFACE / 铸塑车身贴膜",
-      "intro": "适用于复杂曲面、高光图形及耐久保护饰面的铸造 PVC 贴膜与覆膜。",
+      "intro": "适用于复杂曲面、高光图形及耐久保护饰面的铸塑 PVC 贴膜与覆膜。",
       "series": [
         {
           "name": "白色可打印膜",
-          "description": "尺寸稳定性优异，柔韧的 50mic 薄型铸造 PVC 搭配导气可重定位胶，具有出色贴合性，可贴合复合曲面、深槽和铆钉。"
+          "description": "尺寸稳定性优异，柔韧的 50mic 薄型铸塑 PVC 搭配导气可重定位胶，具有出色贴合性，可贴合复合曲面、深槽和铆钉。"
         },
         {
           "name": "超透明可打印膜",
@@ -297,7 +297,7 @@ export const chineseSiteContent = {
     "polymeric-wrap-vinyl": {
       "displayName": "聚合车身贴膜",
       "eyebrow": "AUTOFACE / 聚合车身贴膜",
-      "intro": "尺寸稳定的聚合物 PVC 贴膜与覆膜，用于车辆图形和印刷表面保护。",
+      "intro": "尺寸稳定的聚合 PVC 贴膜与覆膜，用于车辆图形和印刷表面保护。",
       "series": [
         {
           "name": "白色可打印膜",
@@ -316,21 +316,21 @@ export const chineseSiteContent = {
       "series": [
         {
           "name": "Super Chrome Film 经典色系",
-          "description": "缎面彩色电镀膜呈现金属反射和随光变化的色彩。铸造 PVC 尺寸稳定，加热后可贴合复杂曲面。"
+          "description": "缎面彩色电镀膜呈现金属反射和随光变化的色彩。铸塑 PVC 尺寸稳定，加热后可贴合复杂曲面。"
         },
         {
-          "name": "可打印超亮光电镀车身膜",
+          "name": "可打印超级电镀膜",
           "description": "镜面电镀基材带来真实金属效果，适用于定制车辆贴膜。"
         }
       ]
     },
     "pvc-free-film": {
-      "displayName": "无PVC薄膜",
-      "eyebrow": "AUTOFACE / 无PVC薄膜",
+      "displayName": "无 PVC 薄膜",
+      "eyebrow": "AUTOFACE / 无 PVC 薄膜",
       "intro": "用于车辆图形及表面应用的不含 PVC 贴膜替代方案。",
       "series": [
         {
-          "name": "无PVC薄膜",
+          "name": "无 PVC 薄膜",
           "description": "不含 PVC 的车身贴膜替代材料。"
         }
       ]
@@ -338,23 +338,23 @@ export const chineseSiteContent = {
     "cold-lamination": {
       "displayName": "冷裱膜",
       "eyebrow": "SO-FINE / 冷裱膜",
-      "intro": "提供单体 PVC、聚合物 PVC、PET 与地板覆膜等结构的冷裱膜。",
+      "intro": "提供单体 PVC、聚合 PVC、PET 与地面覆膜等结构的冷裱膜。",
       "series": [
         {
-          "name": "单体PVC",
+          "name": "单体 PVC",
           "description": "70 µm 亮面、半哑光和哑光冷裱膜。"
         },
         {
-          "name": "聚合PVC",
-          "description": "60 µm 聚合物冷裱膜，提供亮面和哑光表面。"
+          "name": "聚合 PVC",
+          "description": "60 µm 聚合冷裱膜，提供亮面和哑光表面。"
         },
         {
           "name": "PET",
           "description": "36 µm 亮面 PET 冷裱膜。"
         },
         {
-          "name": "地面用PVC覆膜",
-          "description": "颗粒纹理 PVC，用于地板覆膜。"
+          "name": "地面用 PVC 覆膜",
+          "description": "颗粒纹理 PVC，用于地面覆膜。"
         }
       ]
     },
@@ -364,8 +364,8 @@ export const chineseSiteContent = {
       "intro": "装饰性自粘墙面材料，可贴合 90° 转角而不翘边，为任何空间带来个性化的独特效果。",
       "series": [
         {
-          "name": "PVC涂层聚酯布",
-          "description": "兼容各类墨水的 250gsm PVC 涂层聚酯织物，表面带纹理，适用于墙面、地板和地毯。"
+          "name": "PVC 涂布聚酯织物",
+          "description": "兼容各类墨水的 250gsm PVC 涂布聚酯织物，表面带纹理，适用于墙面、地面和地毯。"
         },
         {
           "name": "100% 聚酯",
@@ -403,7 +403,7 @@ export const chineseSiteContent = {
     "cast-wrap-vinyl": "覆有炫彩车身贴膜的跑车",
     "polymeric-wrap-vinyl": "覆有青绿与沙色图形的聚合车身贴膜商用面包车",
     "super-chrome-film": "停在混凝土建筑墙前、覆有缎面香槟金超级电镀膜的豪华轿车",
-    "pvc-free-film": "停在现代建筑与绿植旁、覆有哑光鼠尾草绿与沙色无PVC贴膜的紧凑型跨界车",
+    "pvc-free-film": "停在现代建筑与绿植旁、覆有哑光鼠尾草绿与沙色无 PVC 贴膜的紧凑型跨界车",
     "cold-lamination": "正在覆膜的干式冷裱机",
     "wall-decals": "当代客厅中贴有植物图案墙贴壁画，并贴合 90° 转角",
     "decorative-film": "以胡桃木纹与卡拉拉大理石效果装饰膜翻新的现代厨房，用于柜门与岛台"
@@ -415,9 +415,9 @@ chineseSiteContent.specLabels = {
   "Film": "膜材",
   "SF6000 thickness": "膜厚",
   "Maximum width": "最大幅宽",
-  "SF6000 liner": "底膜",
+  "SF6000 liner": "离型膜",
   "SF9000 thickness": "厚度",
-  "SF9000 perforation": "开孔率",
+  "SF9000 perforation": "打孔率",
   "SF9000 liner": "底纸",
 
   "Material": "材料",
@@ -452,15 +452,15 @@ chineseSiteContent.specLabels = {
 chineseSiteContent.specValues = {
   "Silver super glossy": "银色超亮光",
   "Transparent removable": "透明可移胶",
-  "Embossed Matte PET Liner": "压纹哑光 PET 底膜",
-  "Matte polymeric PVC": "哑光高分子 PVC",
-  "3.2 mil (approx. 80 μm)": "约80 μm（3.2 mil）",
+  "Embossed Matte PET Liner": "压纹哑光 PET 离型膜",
+  "Matte polymeric PVC": "哑光聚合 PVC",
+  "3.2 mil (approx. 80 μm)": "约 80 μm（3.2 mil）",
   "2.22 m": "2.22 米",
   "75 μm PET": "75 μm PET",
-  "Dual color polymeric PVC": "高分子双色 PVC",
+  "Dual color polymeric PVC": "聚合双色 PVC",
   "180 mic": "180 μm",
   "20%": "20%",
-  "140 gsm PE coated paper": "140 g/m² PE 底纸",
+  "140 gsm PE coated paper": "140 gsm PE 涂布底纸",
   "Printable Super Glossy Chrome Wrap Film": "可打印超亮光电镀车身膜",
   "Twilight Purple": "暮光紫",
   "Burgundy Red": "酒红色",
@@ -471,17 +471,73 @@ chineseSiteContent.specValues = {
   "Bronze Gold": "青铜金",
   "Dark Blue": "深蓝色",
   "Bronze Copper": "古铜色",
-  "Perforated White": "白色双色膜",
-  "Perforated Regal Red": "皇家红双色膜",
-  "Perforated Sultan Blue": "苏丹蓝双色膜",
-  "Perforated Holly Green": "冬青绿双色膜",
-  "Perforated Gold Nugget": "金色双色膜",
-  "Perforated Dark Blue": "深蓝双色膜",
-  "Perforated China Red": "中国红双色膜",
-  "Perforated Cool Grey": "冷灰双色膜",
-  "Perforated Black": "黑色双色膜",
-  "Perforated Gold Metallic": "茅台金双色膜",
-  "Perforated Deep Brown": "棕色双色膜",
-  "Perforated Burgundy": "酒红色双色膜"
+  "Perforated White": "白色打孔双色膜",
+  "Perforated Regal Red": "皇家红打孔双色膜",
+  "Perforated Sultan Blue": "苏丹蓝打孔双色膜",
+  "Perforated Holly Green": "冬青绿打孔双色膜",
+  "Perforated Gold Nugget": "金色打孔双色膜",
+  "Perforated Dark Blue": "深蓝打孔双色膜",
+  "Perforated China Red": "中国红打孔双色膜",
+  "Perforated Cool Grey": "冷灰打孔双色膜",
+  "Perforated Black": "黑色打孔双色膜",
+  "Perforated Gold Metallic": "茅台金打孔双色膜",
+  "Perforated Deep Brown": "棕色打孔双色膜",
+  "Perforated Burgundy": "酒红色打孔双色膜",
+  "Transparent permanent": "透明永久胶",
+  "Grey permanent": "灰色永久胶",
+  "Transparent high tack": "透明高粘胶",
+  "Grey high tack": "灰色高粘胶",
+  "Grey removable": "灰色可移胶",
+  "Light grey removable": "浅灰可移胶",
+  "High-tack removable": "高粘可移胶",
+  "PE-coated paper liner": "PE 涂布底纸",
+  "Double PE-coated paper liner": "双面 PE 涂布底纸",
+  "Embossed double PE-coated paper liner": "压纹双面 PE 涂布底纸",
+  "Micro-embossed double PE-coated paper liner": "微压纹双面 PE 涂布底纸",
+  "One-side PE-coated liner": "单面 PE 涂布底纸",
+  "Perforated paper laminated with paper liner": "打孔纸复合纸底纸",
+  "Perforated paper laminated with PE-coated liner": "打孔纸复合 PE 涂布底纸",
+  "Universal liner": "通用底纸",
+  "PET liner": "PET 离型膜",
+  "Matte PET liner": "哑光 PET 离型膜",
+  "Micro-embossed PET liner": "微压纹 PET 离型膜",
+  "50 µm transparent PET": "50 µm 透明 PET",
+  "Glossy": "亮面",
+  "Matte": "哑光",
+  "Transparent glossy": "透明亮面",
+  "Super glossy": "超亮光",
+  "Ultra-clear glossy": "超透明亮面",
+  "Reflective film glossy": "反光膜亮面",
+  "Lustre": "柔光",
+  "Glossy self-healing": "亮面自修复",
+  "Matte grainy textured": "哑光颗粒纹理",
+  "Semi-matte": "半哑光",
+  "Grainy textured": "颗粒纹理",
+  "Monomeric PVC": "单体 PVC",
+  "Polymeric PVC": "聚合 PVC",
+  "Cast PVC": "铸塑 PVC",
+  "Perforated PET": "打孔 PET",
+  "Cast Reflective PVC": "铸塑反光 PVC",
+  "High-Opacity Polymeric PVC": "高遮盖聚合 PVC",
+  "Polymeric Super Transparent PVC Vinyl": "聚合超透明 PVC 膜",
+  "Monomeric Super Transparent PVC Vinyl": "单体超透明 PVC 膜",
+  "Super Transparent PVC Vinyl": "超透明 PVC 膜",
+  "Super Glossy PVC Vinyl": "超亮光 PVC 膜",
+  "High-clarity TPU protection Film": "高清 TPU 保护膜",
+  "Optical Clear PVC Film": "光学透明 PVC 膜",
+  "Clear PVC Film": "透明 PVC 膜",
+  "Optical Clear PVC Film With Self-healing": "光学透明自修复 PVC 膜",
+  "Floor Lamination PVC": "地面用 PVC 覆膜",
+  "PVC-coated polyester fabric": "PVC 涂布聚酯织物",
+  "PVC-Coated Polyester Fabric": "PVC 涂布聚酯织物",
+  "100% polyester": "100% 聚酯",
+  "100% Polyester": "100% 聚酯",
+  "White Printable Film": "白色可打印膜",
+  "Ultra Clear Printable Film": "超透明可打印膜",
+  "Reflective Printable Film": "反光可打印膜",
+  "Overlaminate Film": "覆膜",
+  "PVC-Free Film": "无 PVC 薄膜",
+  "Walls, floors and carpets": "墙面、地面与地毯",
+  "Decorative wall coverings": "装饰墙面",
 };
 chineseSiteContent.swatchNotice = "色块仅为屏幕示意色，并非官方色值。";

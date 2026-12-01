@@ -19,7 +19,9 @@ export default function PPFSeries({ series }) {
   const finish = value => lang === 'zh' ? (value === 'Glossy' ? '亮光' : '哑光') : value;
   const value = (item, field) => {
     const raw = item.specs.find(([key]) => key === field)[1];
-    return field === 'Finish' ? finish(raw) : raw;
+    if (field === 'Finish') return finish(raw);
+    if (field === 'Adhesive') return raw;
+    return (content.specValues[raw] ?? raw);
   };
   function select(id, pointer = false) {
     // Same-category hash navigation preserves scroll and keeps the router in sync.

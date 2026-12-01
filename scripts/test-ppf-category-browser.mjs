@@ -70,7 +70,8 @@ try {
       if (index < 2) {
         const models = index === 0 ? ['AF1880', 'AF1850'] : ['AF1610', 'AF1650'];
         for (const model of models) assert.ok(text.includes(model));
-        for (const value of ['High-clarity TPU protection Film', 'Acrylic PSA', 'Matte PET liner']) assert.ok(text.includes(value));
+        const values = lang === 'zh' ? ['高清 TPU 保护膜', 'Acrylic PSA', '哑光 PET 离型膜'] : ['High-clarity TPU protection Film', 'Acrylic PSA', 'Matte PET liner'];
+        for (const value of values) assert.ok(text.includes(value), `${lang} PPF detail must include ${value}`);
         assert.equal(await page.locator('.ppf-spec-table tbody tr').count(), 2);
         assert.equal(await page.locator('.ppf-spec-table th').count(), 5);
         assert.equal(await page.locator('.ppf-models article:visible').count(), mobile ? 2 : 0);
