@@ -31,10 +31,10 @@ for (const [width, coarse, expected] of [[390,false,true],[820,false,true],[821,
 }
 
 const { createHash } = await import('node:crypto');
-// Ignore the explicitly scoped headline-motion attributes; preserve the reviewed facade-image/no-caption baseline (2026-11-30).
+// Ignore the explicitly scoped headline-motion attributes; preserve the reviewed headquarters-image/no-caption baseline (2026-12-01).
 const baselineMain = main.replace('ref={homeRef} ', '').replaceAll('reveal headline-reveal', 'reveal').replace('landing-title reveal', 'landing-title');
 const desktopMarkup = baselineMain.slice(baselineMain.indexOf('  return <main className={isMobile'), baselineMain.indexOf('\nfunction MaterialStory')).replace("className={isMobile ? 'home-page is-mobile' : 'home-page'}", 'className="home-page"').replace('<PPFLayerAnimation mobile={isMobile} />', '<PPFScrollSequence />');
-assert.equal(createHash('sha256').update(desktopMarkup).digest('hex'), 'af5637a9131fc2a0edb6ed0f63cc43cff9878006bb09f58b0702665ceb0ad501', 'desktop Home markup is byte-for-byte baseline');
+assert.equal(createHash('sha256').update(desktopMarkup).digest('hex'), 'e1dcb9efef420be2e407a3bc40dbda5f4d0ca98286c55f402d8ad2d2aea22ce6', 'desktop Home markup is byte-for-byte baseline');
 console.log('390/1280 device classification, resize cleanup and desktop markup baseline PASS');
 
 const { createTouchGesture } = await import('../src/product-wheel-navigation.js');

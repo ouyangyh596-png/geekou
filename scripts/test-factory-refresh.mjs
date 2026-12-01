@@ -10,7 +10,7 @@ assert.doesNotMatch(main, /lang === 'zh' \? '待确认' : 'TODO'/);
 assert.match(css, /\.statement-heading\s*\{[^}]*display:block/);
 assert.match(css, /\.company-evidence\s*\{[^}]*z-index:auto/);
 assert.doesNotMatch(main, /content.home.companyVideoCaption/);
-assert.match(css, /\.statement::after[^}]*rgba\(11,31,58,\.6\)/);
+assert.match(css, /\.statement::after[^}]*rgba\(11,31,58,\.4\)/);
 assert.match(css, /\.company-layout \.statement-copy p[^}]*font-size:17px; line-height:1.6/);
 assert.doesNotMatch(main, /className="company-evidence reveal"/);
 console.log('Factory panel, facade image and readable copy passed; metrics removed');

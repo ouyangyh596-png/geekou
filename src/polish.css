@@ -271,9 +271,10 @@ p { line-height:1.6; }
   .ppf-sequence-stage { height:auto; aspect-ratio:16/9; opacity:1; transform:none; }
 }
 /* Factory */
-.statement::after { background:rgba(11,31,58,.6); }
+.statement::after { background:rgba(11,31,58,.4); }
 .company-evidence { margin:0; transform:none; z-index:auto; }
-.company-evidence img { position:absolute; inset:0; }
+.company-evidence img { position:absolute; inset:0; filter:saturate(.85); }
+.company-evidence:hover img { filter:saturate(1); }
 
 .statement-heading { display:block; }
 .statement-heading .kicker { padding-top:0; }

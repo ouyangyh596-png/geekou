@@ -24,7 +24,7 @@ export const chineseSiteContent = {
     "heroAction": "探索产品",
     "heroSubtitle": "精密制造的薄膜材料，服务于印刷、车身改色与表面防护。",
     "heroVideoLabel": "SO-FINE 制造工厂",
-    "companyImageAlt": "SO-FINE 工厂外观",
+    "companyImageAlt": "SO-FINE 总部外观",
     "materialKicker": "材料应用",
     "materialTitle": "不同尺度，\n皆有适用表面。",
     "materialItems": [

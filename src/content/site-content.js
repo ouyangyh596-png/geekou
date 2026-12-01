@@ -17,7 +17,7 @@ export const englishSiteContent = {
     heroAction: 'Explore products',
     heroSubtitle: 'Precision-engineered films for print, wrap and protection.',
     heroVideoLabel: 'SO-FINE manufacturing facility',
-    companyImageAlt: 'SO-FINE factory facade',
+    companyImageAlt: 'SO-FINE headquarters',
     materialKicker: 'MATERIAL IN CONTEXT',
     materialTitle: 'Surfaces for\nevery scale.',
     materialItems: [
