@@ -287,10 +287,14 @@ p { line-height:1.6; }
 .company-layout .statement-copy { max-width:60ch; margin:0; padding:0; }
 .company-layout .statement-copy p,.company-layout .statement-copy p:first-child { max-width:60ch; font-size:17px; line-height:1.6; color:white; opacity:1; transform:none; }
 @media(max-width:800px) {
-  .home-page > .statement .statement-inner { padding-block:12px; }
-  .factory-panel { padding:16px; }
-  .home-page > .statement h2 { margin-block:8px 10px; font-size:clamp(22px,6vw,30px); }
-  .company-layout .statement-copy p,.company-layout .statement-copy p:first-child { font-size:14px; line-height:1.45; margin-bottom:.45em; }
+  /* Stack the facade photo above the copy so the short 1672/941 frame is not used as a text box. */
+  .home-page > .statement { aspect-ratio:auto; overflow:visible; display:flex; flex-direction:column; background:#0b3154; }
+  .home-page > .statement::after { display:none; }
+  .home-page > .statement .company-evidence { position:relative; inset:auto; width:100%; height:auto; aspect-ratio:1672 / 941; flex:none; }
+  .home-page > .statement .statement-inner { position:relative; inset:auto; display:block; height:auto; padding-block:24px 36px; }
+  .factory-panel { width:100%; max-height:none; overflow:visible; padding:0; background:transparent; border-radius:0; }
+  .home-page > .statement h2 { margin-block:8px 14px; font-size:clamp(28px,8vw,36px); }
+  .company-layout .statement-copy p,.company-layout .statement-copy p:first-child { font-size:16px; line-height:1.6; margin-bottom:.85em; }
 }
 /* Product carousel: ordinary document flow with bounded gesture capture. */
 .showcase-head { display:flex; align-items:end; justify-content:space-between; gap:48px; }
@@ -628,9 +632,9 @@ body, .home-page, .category-page {
 }
 .home-page .tech-intro { font-size:var(--type-body); font-weight:400; line-height:1.65; }
 @media(max-width:800px) {
-  .home-page > .statement h2 { margin-block:8px 10px; font-size:clamp(22px,6vw,30px); }
-  .home-page .statement-copy p, .company-layout .statement-copy p, .company-layout .statement-copy p:first-child { font-size:14px; font-weight:400; line-height:1.45; }
-  html[lang="zh"] .home-page .statement-copy p { line-height:1.5; }
+  .home-page > .statement h2 { margin-block:8px 14px; font-size:clamp(28px,8vw,36px); }
+  .home-page .statement-copy p, .company-layout .statement-copy p, .company-layout .statement-copy p:first-child { font-size:16px; font-weight:400; line-height:1.6; }
+  html[lang="zh"] .home-page .statement-copy p { line-height:1.7; }
 }
 
 .home-page .stack-card-content small, .home-page .ppf-sequence-copy--top > p:not(.kicker),
