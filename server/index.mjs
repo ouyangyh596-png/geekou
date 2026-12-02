@@ -8,6 +8,7 @@ import { getRateLimitKey } from './client-ip.mjs'
 import { BODY_LIMIT_BYTES } from './request-validation.mjs'
 import { handleInquiryRequest, processInquiry } from '../inquiry/handler.mjs'
 import { createSqliteStore } from '../inquiry/store.mjs'
+import { sendInquirySmtp } from '../inquiry/smtp-node.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const distRoot = resolve(root, 'dist')
@@ -188,6 +189,7 @@ const server = createServer(async (req, res) => {
       const response = await handleInquiryRequest(request, process.env, {
         isRateLimited: () => false,
         smtpAvailable: true,
+        sendSmtp: sendInquirySmtp,
         store
       })
       return sendWebResponse(res, response)
@@ -195,7 +197,7 @@ const server = createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/inquiries') {
       if (isInquiryRateLimited(req)) return json(res, 429, { ok: false, error: 'Too many inquiry attempts. Please try again later.' })
       const data = await readBody(req)
-      const result = await processInquiry(data, process.env, { store, smtpAvailable: true })
+      const result = await processInquiry(data, process.env, { store, smtpAvailable: true, sendSmtp: sendInquirySmtp })
       return json(res, result.status, result.body)
     }
     if (req.method === 'GET' && url.pathname === '/api/inquiries') {

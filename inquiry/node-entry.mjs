@@ -1,5 +1,6 @@
 import { createServer } from 'node:http'
 import { handleInquiryRequest } from './handler.mjs'
+import { sendInquirySmtp } from './smtp-node.mjs'
 
 const port = Number(process.env.PORT || 8787)
 
@@ -33,7 +34,7 @@ const server = createServer(async (req, res) => {
     duplex: hasBody ? 'half' : undefined
   })
   const clientKey = req.socket?.remoteAddress || 'unknown'
-  const response = await handleInquiryRequest(request, process.env, { clientKey, smtpAvailable: true })
+  const response = await handleInquiryRequest(request, process.env, { clientKey, smtpAvailable: true, sendSmtp: sendInquirySmtp })
   res.writeHead(response.status, Object.fromEntries(response.headers))
   res.end(Buffer.from(await response.arrayBuffer()))
 })

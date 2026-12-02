@@ -1,7 +1,0 @@
-name = "so-fine-site"
-pages_build_output_dir = "dist"
-
-[[d1_databases]]
-binding = "DB"
-database_name = "sofine-inquiries"
-database_id = "1997fa7d-c242-4e04-a383-f9840bd34ba6"

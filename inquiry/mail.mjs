@@ -28,7 +28,7 @@ export function mailConfig(env = {}) {
 export function isMailConfigured(env = {}, options = {}) {
   const config = mailConfig(env)
   if (config.resend) return true
-  if (config.smtp && (options.sendMail || options.smtpAvailable)) return true
+  if (config.smtp && (options.sendMail || options.sendSmtp || options.smtpAvailable)) return true
   return false
 }
 
@@ -81,17 +81,13 @@ export async function sendInquiryMail(inquiry, env = {}, options = {}) {
   }
 
   if (config.smtp) {
-    let smtp
-    try {
-      smtp = await import('./smtp-node.mjs')
-    } catch (error) {
-      const unavailable = new Error(SMTP_REQUIRES_NODE)
-      unavailable.status = 503
-      unavailable.cause = error
-      throw unavailable
+    if (typeof options.sendSmtp === 'function') {
+      await options.sendSmtp(inquiry, config)
+      return
     }
-    await smtp.sendInquirySmtp(inquiry, config)
-    return
+    const unavailable = new Error(SMTP_REQUIRES_NODE)
+    unavailable.status = 503
+    throw unavailable
   }
 
   const error = new Error(MAIL_NOT_CONFIGURED)
