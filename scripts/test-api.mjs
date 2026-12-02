@@ -99,4 +99,22 @@ try {
   await stop(production.child)
 }
 
-console.log('Validated API limits, authentication, trusted-proxy rate limiting and production static serving without creating inquiries.')
+const inquiry = startServer()
+const validInquiry = { name: 'Ada Lovelace', email: 'ada@example.com', phone: '', subject: 'Material inquiry', message: 'Please send the relevant product details.' }
+try {
+  await waitForHealth(inquiry.port)
+  const missingMail = await request(inquiry.port, '/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(validInquiry) })
+  assert.equal(missingMail.status, 503)
+  const missingBody = await missingMail.json()
+  assert.equal(missingBody.ok, false)
+  assert.match(missingBody.error, /Inquiry mail is not configured/)
+  assert.equal((await request(inquiry.port, '/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...validInquiry, email: 'not-an-email' }) })).status, 400)
+  const trapped = await request(inquiry.port, '/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...validInquiry, website: 'https://spam.example' }) })
+  assert.equal(trapped.status, 201)
+  assert.deepEqual(await trapped.json(), { ok: true })
+  assert.equal((await request(inquiry.port, '/api/inquiry')).status, 405)
+} finally {
+  await stop(inquiry.child)
+}
+
+console.log('Validated API limits, authentication, trusted-proxy rate limiting, portable inquiry mail endpoint and production static serving without creating inquiries.')

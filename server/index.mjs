@@ -6,6 +6,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { getAdminToken, isAuthorizedToken } from './admin-auth.mjs'
 import { getRateLimitKey } from './client-ip.mjs'
 import { BODY_LIMIT_BYTES, validateInquiry } from './request-validation.mjs'
+import { handleInquiryRequest } from '../inquiry/handler.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const distRoot = resolve(root, 'dist')
@@ -44,6 +45,27 @@ const json = (res, status, body) => {
 }
 
 const httpError = (status, message) => Object.assign(new Error(message), { status })
+
+async function toWebRequest(req, url) {
+  const headers = new Headers()
+  for (const [name, value] of Object.entries(req.headers)) {
+    if (value == null) continue
+    headers.set(name, Array.isArray(value) ? value.join(', ') : value)
+  }
+  const hasBody = req.method !== 'GET' && req.method !== 'HEAD'
+  return new Request(url, {
+    method: req.method,
+    headers,
+    body: hasBody ? req : undefined,
+    duplex: hasBody ? 'half' : undefined
+  })
+}
+
+async function sendWebResponse(res, response) {
+  res.writeHead(response.status, Object.fromEntries(response.headers))
+  res.end(Buffer.from(await response.arrayBuffer()))
+}
+
 
 const readBody = req => new Promise((resolveBody, reject) => {
   const declaredLength = Number(req.headers['content-length'])
@@ -159,6 +181,15 @@ const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost')
   try {
     if (req.method === 'GET' && url.pathname === '/api/health') return json(res, 200, { ok: true })
+    if (url.pathname === '/api/inquiry') {
+      if (req.method === 'POST' && isInquiryRateLimited(req)) return json(res, 429, { ok: false, error: 'Too many inquiry attempts. Please try again later.' })
+      const request = await toWebRequest(req, url)
+      const response = await handleInquiryRequest(request, process.env, {
+        isRateLimited: () => false,
+        smtpAvailable: true
+      })
+      return sendWebResponse(res, response)
+    }
     if (req.method === 'POST' && url.pathname === '/api/inquiries') {
       if (isInquiryRateLimited(req)) return json(res, 429, { ok: false, error: 'Too many inquiry attempts. Please try again later.' })
       const data = await readBody(req)

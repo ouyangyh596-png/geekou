@@ -15,6 +15,7 @@
     "test-scroll": "node scripts/test-scroll-navigation.mjs",
     "test-header-directory": "node scripts/test-header-product-directory.mjs",
     "test-request-validation": "node scripts/test-request-validation.mjs",
+    "test-inquiry": "node scripts/test-inquiry-handler.mjs",
     "test-api": "node scripts/test-api.mjs",
     "test-media": "node scripts/test-media-manifest.mjs",
     "test-product-media": "node scripts/test-product-media-semantics.mjs",
@@ -37,7 +38,7 @@
     "test-polish": "node scripts/test-site-polish.mjs",
     "test-headline-motion": "node scripts/test-headline-motion.mjs",
     "test-typography": "node scripts/test-typography.mjs",
-    "test-release": "npm run validate:content && npm run test-polish && npm run test-typography && npm run test-cybertruck && npm run test-scroll && npm run test-language && npm run test-header-directory && npm run test-home-media && npm run test-tvc && npm run test-factory-refresh && npm run test-ppf && npm run test-mobile && npm run test-product-wheel && npm run test-category-media && npm run test-accessibility-assets && npm run test-printable-wrap && npm run test-ppf-category",
+    "test-release": "npm run validate:content && npm run test-polish && npm run test-typography && npm run test-cybertruck && npm run test-scroll && npm run test-language && npm run test-header-directory && npm run test-home-media && npm run test-tvc && npm run test-factory-refresh && npm run test-ppf && npm run test-mobile && npm run test-product-wheel && npm run test-category-media && npm run test-accessibility-assets && npm run test-printable-wrap && npm run test-ppf-category && npm run test-request-validation && npm run test-inquiry && npm run test-api",
     "test": "npm run test-release"
   },
   "dependencies": {

@@ -112,7 +112,7 @@ function ContactForm() {
   const contactDetails = englishContactDetails;
   const formRef = useRef(null);
   useEffect(() => { for (const field of formRef.current?.elements || []) field.setCustomValidity?.(''); }, [lang]);
-  const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '', website: '' });
   const [state, setState] = useState('idle');
   const [error, setError] = useState('');
   const fallbackError = `${content.contact.errorPrefix} ${contactDetails.email}.`;
@@ -121,14 +121,14 @@ function ContactForm() {
     setState('sending');
     setError('');
     try {
-      const response = await fetch('/api/inquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) });
+      const response = await fetch('/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) });
       if (!response.ok) {
         setError(await readInquiryError(response, fallbackError));
         setState('error');
         return;
       }
       setState('sent');
-      setForm({ name: '', email: '', phone: '', subject: '', message: '' });
+      setForm({ name: '', email: '', phone: '', subject: '', message: '', website: '' });
     } catch {
       setError(fallbackError);
       setState('error');
@@ -144,6 +144,7 @@ function ContactForm() {
       <label>{content.contact.phoneLabel}<input maxLength="60" value={form.phone} onChange={event => setForm({ ...form, phone: event.target.value })} /></label>
       <label>{content.contact.subjectLabel}<input required maxLength="200" value={form.subject} onChange={event => setForm({ ...form, subject: event.target.value })} /></label>
     </div>
+    <label className="inquiry-honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={event => setForm({ ...form, website: event.target.value })} /></label>
     <label>{content.contact.messageLabel}<textarea required rows="4" maxLength="5000" value={form.message} onChange={event => setForm({ ...form, message: event.target.value })} /></label>
     <div className="form-actions"><button type="submit" disabled={state === 'sending'}>{state === 'sending' ? content.contact.sendingLabel : content.contact.sendLabel} <ArrowUpRight size={16} /></button>{state === 'sent' && <span className="form-success">{content.contact.successMessage}</span>}{state === 'error' && <span className="form-error">{localizeInquiryError(error || fallbackError, lang)}</span>}</div>
   </form>;

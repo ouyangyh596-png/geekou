@@ -361,6 +361,8 @@ p { line-height:1.6; }
 .contact-information>p:last-child { max-width:38ch; }
 .contact-information .mail-link { margin:0 0 24px; font-size:var(--type-body); color:var(--colour-blue); overflow-wrap:anywhere; }
 .inquiry-form { width:100%; max-width:none; margin:0; padding:0; border:0; }
+.inquiry-form { position:relative; }
+.inquiry-honeypot { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); clip-path:inset(50%); white-space:nowrap; border:0; }
 .form-heading { display:flex; align-items:baseline; gap:24px; margin-bottom:32px; }
 .form-heading .kicker { flex-shrink:0; }
 .form-heading p { margin:0; color:var(--colour-ink); }
