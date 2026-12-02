@@ -10,9 +10,9 @@ export default function DecorativeApplications() {
   const { lang, content } = useLanguage();
   const copy = content.categories['decorative-film'];
   return <div className="decorative-applications">
-    <section className="decorative-materials" aria-labelledby="decorative-materials-title">
+    <section className="decorative-materials reveal" aria-labelledby="decorative-materials-title">
       <div className="decorative-applications-heading">
-        <h2 id="decorative-materials-title">{copy.materialsTitle}</h2>
+        <h2 id="decorative-materials-title" className="reveal headline-reveal">{copy.materialsTitle}</h2>
       </div>
       <div className="decorative-textures">
         {images.textures.map(item => <figure className="decorative-texture" key={item.file}>
@@ -21,9 +21,9 @@ export default function DecorativeApplications() {
         </figure>)}
       </div>
     </section>
-    <section className="decorative-specs" aria-labelledby="decorative-specs-title">
+    <section className="decorative-specs reveal" aria-labelledby="decorative-specs-title">
       <div className="decorative-applications-heading">
-        <h2 id="decorative-specs-title">{copy.specsTitle}</h2>
+        <h2 id="decorative-specs-title" className="reveal headline-reveal">{copy.specsTitle}</h2>
       </div>
       <table className="decorative-spec-table">
         <thead>
@@ -37,9 +37,9 @@ export default function DecorativeApplications() {
         </tbody>
       </table>
     </section>
-    <section className="decorative-application-gallery" aria-labelledby="decorative-applications-title">
+    <section className="decorative-application-gallery reveal" aria-labelledby="decorative-applications-title">
       <div className="decorative-applications-heading">
-        <h2 id="decorative-applications-title">{copy.applicationsTitle}</h2>
+        <h2 id="decorative-applications-title" className="reveal headline-reveal">{copy.applicationsTitle}</h2>
       </div>
       <div className="decorative-applications-grid">
         {images.applications.map((item, index) => <figure className="decorative-application" key={item.file}>

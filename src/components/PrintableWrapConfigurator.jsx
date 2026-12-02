@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../language.js'
+import { useIsMobile } from '../use-is-mobile.js'
+import { useRevealMotion } from '../use-reveal-motion.js'
 import {
   DEFAULT_PRINT_PLACEMENT,
   inspectArtworkFile,
@@ -11,7 +13,11 @@ import PrintableWrapViewer from './PrintableWrapViewer.jsx'
 
 
 export default function PrintableWrapConfigurator() {
-  const copy = useLanguage().content.cybertruck.printableWrap
+  const { content, lang } = useLanguage()
+  const copy = content.cybertruck.printableWrap
+  const sectionRef = useRef(null)
+  const isMobile = useIsMobile()
+  useRevealMotion(sectionRef, [lang, isMobile])
   const [artworkUrl, setArtworkUrl] = useState('')
   const [placement, setPlacement] = useState(() => ({ ...DEFAULT_PRINT_PLACEMENT }))
   const [finish, setFinish] = useState('glossy')
@@ -122,11 +128,11 @@ export default function PrintableWrapConfigurator() {
     ? copy.artworkLoading
     : artworkStatus === 'ready' ? copy.artworkReady : copy.noArtwork)
 
-  return <section className="printable-wrap-config" aria-labelledby="printable-wrap-title">
+  return <section ref={sectionRef} className="printable-wrap-config reveal" aria-labelledby="printable-wrap-title">
     <div className="printable-wrap-heading">
       <div>
         <p className="kicker">{copy.kicker}</p>
-        <h2 id="printable-wrap-title">{copy.title}</h2>
+        <h2 id="printable-wrap-title" className="reveal headline-reveal">{copy.title}</h2>
       </div>
       <p>{copy.description}</p>
     </div>

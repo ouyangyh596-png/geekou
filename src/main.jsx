@@ -8,6 +8,7 @@ import './chinese.css';
 import './home-module-motion.css';
 import { installHomeModuleMotion } from './home-module-motion.js';
 import { useIsMobile } from './use-is-mobile.js';
+import { useRevealMotion } from './use-reveal-motion.js';
 import PPFLayerAnimation from './components/PPFLayerAnimation.jsx';
 import { catalogProducts } from './catalog.js';
 import { brochureSeries } from './brochure-data.js';
@@ -34,7 +35,7 @@ function CybertruckViewer(props) {
 }
 function PrintableWrapConfigurator() {
   const { content } = useLanguage();
-  return <PreviewBoundary copy={content.cybertruck}><React.Suspense fallback={<section className="printable-wrap-config printable-wrap-placeholder" role="status">{content.cybertruck.loadingStudio}</section>}><LazyPrintableWrapConfigurator /></React.Suspense></PreviewBoundary>;
+  return <PreviewBoundary copy={content.cybertruck}><React.Suspense fallback={<section className="printable-wrap-config printable-wrap-placeholder reveal" role="status">{content.cybertruck.loadingStudio}</section>}><LazyPrintableWrapConfigurator /></React.Suspense></PreviewBoundary>;
 }
 
 const products = catalogProducts;
@@ -189,49 +190,7 @@ function Home() {
   const [contactTitleLead, contactTitleEmphasis] = content.contact.title.split('\n');
   const homeRef = useRef(null);
   useEffect(() => installHomeModuleMotion(homeRef.current), [lang, isMobile]);
-  useEffect(() => {
-    const elements = [...homeRef.current.querySelectorAll('.reveal')];
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    // Visible by default: only arm entrances once observation is available.
-    if (typeof IntersectionObserver !== 'function' || motion.matches) {
-      elements.forEach(element => element.classList.add('is-visible'));
-      return;
-    }
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      entry.target.classList.remove('headline-pending');
-      observer.unobserve(entry.target);
-    }), { threshold: 0, rootMargin: '0px 0px -10% 0px' });
-    elements.forEach(element => {
-      if (element.classList.contains('is-visible')) return;
-      if (element.classList.contains('headline-reveal')) {
-        element.classList.add('headline-armed');
-        const rect = element.getBoundingClientRect();
-        const inFirstViewport = rect.bottom > 0 && rect.top < window.innerHeight * 0.9;
-        if (inFirstViewport) {
-          element.classList.add('is-visible');
-          return;
-        }
-        element.classList.add('headline-pending');
-      }
-      observer.observe(element);
-    });
-    const settleForReducedMotion = () => {
-      if (!motion.matches) return;
-      observer.disconnect();
-      elements.forEach(element => {
-        element.classList.remove('headline-pending', 'headline-armed');
-        element.classList.add('is-visible');
-      });
-    };
-    motion.addEventListener('change', settleForReducedMotion);
-    return () => {
-      motion.removeEventListener('change', settleForReducedMotion);
-      observer.disconnect();
-      elements.forEach(element => element.classList.remove('headline-pending'));
-    };
-  }, [lang, isMobile]);
+  useRevealMotion(homeRef, [lang, isMobile]);
   return <main ref={homeRef} className={isMobile ? 'home-page is-mobile' : 'home-page'}>
     <Header />
     <TvcShowcase />
@@ -373,12 +332,15 @@ function ProductTable({ items }) {
   const { content } = useLanguage();
   const columns = overviewColumns(items);
   const numericColumns = numericSpecificationColumns(items, columns);
-  return <div className="product-spec-table container" role="region" aria-label={content.products.specs} tabIndex="0"><table>{items.some(item => item.illustrativeColor) && <caption>{content.swatchNotice}</caption>}<thead><tr><th scope="col">{content.products.productCode}</th>{columns.map(column => <th scope="col" className={numericColumns.has(column) ? 'numeric' : undefined} key={column}>{content.specLabels[column]}</th>)}</tr></thead><tbody>{items.map(item => <tr key={item.slug}><th scope="row">{item.model}</th>{columns.map(column => <td className={numericColumns.has(column) ? 'numeric' : undefined} key={column}>{column === 'Color' && item.illustrativeColor && <span className="film-colour-chip" aria-hidden="true" style={{ backgroundColor: item.illustrativeColor }} />}{specificationValue(item, column, content.specValues)}</td>)}</tr>)}</tbody></table></div>;
+  return <div className="product-spec-table container reveal" role="region" aria-label={content.products.specs} tabIndex="0"><table>{items.some(item => item.illustrativeColor) && <caption>{content.swatchNotice}</caption>}<thead><tr><th scope="col">{content.products.productCode}</th>{columns.map(column => <th scope="col" className={numericColumns.has(column) ? 'numeric' : undefined} key={column}>{content.specLabels[column]}</th>)}</tr></thead><tbody>{items.map(item => <tr key={item.slug}><th scope="row">{item.model}</th>{columns.map(column => <td className={numericColumns.has(column) ? 'numeric' : undefined} key={column}>{column === 'Color' && item.illustrativeColor && <span className="film-colour-chip" aria-hidden="true" style={{ backgroundColor: item.illustrativeColor }} />}{specificationValue(item, column, content.specValues)}</td>)}</tr>)}</tbody></table></div>;
 
 }
 
 function CategoryPage({ category, series }) {
-  const { t, content } = useLanguage();
+  const { t, content, lang } = useLanguage();
+  const pageRef = useRef(null);
+  const isMobile = useIsMobile();
+  useRevealMotion(pageRef, [lang, isMobile, category.slug, series]);
   const categories = useCategories();
   const [selectedColour, setSelectedColour] = useState(DEFAULT_CLASSIC_COLOUR);
   const translated = content.categories[category.slug];
@@ -395,7 +357,7 @@ function CategoryPage({ category, series }) {
   const selectedEnglishColour = classicColours.find(colour => colour.hex === selectedColour)?.name;
   const selectedColourName = selectedEnglishColour ? (content.specValues[selectedEnglishColour] || selectedEnglishColour) : content.cybertruck.customColour;
   const [cybertruckTitleLead, cybertruckTitleEmphasis] = content.cybertruck.title.split('\n');
-  return <main className="category-page"><Header /><div className="category-page-head container"><div className="category-page-copy"><p className="kicker">{info.eyebrow}</p><h1>{category.slug === 'translucent-film' ? content.categories[category.slug].displayName : category.name}</h1><p>{info.intro}</p></div><CategoryMedia key={category.slug} media={media} slug={category.slug} index={categories.findIndex(item => item.slug === category.slug)} count={categories.length} /></div>{category.slug === 'ppf' ? <PPFSeries series={series} /> : <>{category.slug === 'decorative-film' ? <DecorativeApplications /> : <div className="series-grid container">{info.series.map(([name, description], index) => <a href={'#category=' + category.slug + '&series=' + encodeURIComponent(name)} className={'series-card reveal' + (activeSeries === name ? ' series-card-selected' : '')} key={name}><span>{String(index + 1).padStart(2, '0')}</span><h2>{content.categories[category.slug].series[index].name}</h2><p>{description}</p><b className="text-link">{activeSeries === name ? content.products.selected : content.products.viewModels} <ArrowUpRight size={16} /></b></a>)}</div>}{isPrintableChrome && <PrintableWrapConfigurator />}{isClassicColours && <section className="cybertruck-config"><div><p className="kicker">{content.cybertruck.kicker}</p><h2>{cybertruckTitleLead}<br /><em>{cybertruckTitleEmphasis}</em></h2><p>{content.cybertruck.description}</p><label className="cybertruck-picker-label" htmlFor="cybertruck-colour">{content.cybertruck.surfaceColour} <span>{selectedColourName}</span></label><input id="cybertruck-colour" className="cybertruck-color-picker" type="color" value={selectedColour} onChange={event => setSelectedColour(event.target.value.toUpperCase())} /><div className="cybertruck-swatches" aria-label={content.cybertruck.colourChoicesLabel}>{classicColours.map(colour => <button key={colour.id} type="button" className={selectedColour === colour.hex ? 'is-selected' : ''} aria-label={content.specValues[colour.name] || colour.name} title={content.specValues[colour.name] || colour.name} style={{ '--swatch': colour.hex }} onClick={() => setSelectedColour(colour.hex)} />)}</div></div><CybertruckViewer colour={selectedColour} /></section>}{category.slug === 'translucent-film' ? info.series.map(([name], index) => { const groupItems = items.filter(item => item.group === name); const seriesItems = groupItems.slice(0, 1).map(({ color, illustrativeColor, ...item }) => ({ ...item, model: name === 'SF6000 Series' ? 'SF6000 Series' : 'SF9000 Series' })); return seriesItems.length > 0 && <section key={name} className="translucent-series"><h2 className="container">{content.categories[category.slug].series[index].name}</h2><ProductTable items={seriesItems} /></section>; }) : <>{items.length > 0 && <ProductTable items={items} />}</>}</>}<div className="detail-next category-back"><a href="#products">← {t('allFamilies')}</a></div></main>;
+  return <main ref={pageRef} className="category-page"><Header /><div className="category-page-head container"><div className="category-page-copy"><p className="kicker">{info.eyebrow}</p><h1 className="reveal headline-reveal">{category.slug === 'translucent-film' ? content.categories[category.slug].displayName : category.name}</h1><p className="reveal">{info.intro}</p></div><CategoryMedia key={category.slug} media={media} slug={category.slug} index={categories.findIndex(item => item.slug === category.slug)} count={categories.length} /></div>{category.slug === 'ppf' ? <PPFSeries series={series} /> : <>{category.slug === 'decorative-film' ? <DecorativeApplications /> : <div className="series-grid container">{info.series.map(([name, description], index) => <a href={'#category=' + category.slug + '&series=' + encodeURIComponent(name)} className={'series-card reveal' + (activeSeries === name ? ' series-card-selected' : '')} key={name}><span>{String(index + 1).padStart(2, '0')}</span><h2>{content.categories[category.slug].series[index].name}</h2><p>{description}</p><b className="text-link">{activeSeries === name ? content.products.selected : content.products.viewModels} <ArrowUpRight size={16} /></b></a>)}</div>}{isPrintableChrome && <PrintableWrapConfigurator />}{isClassicColours && <section className="cybertruck-config reveal"><div><p className="kicker">{content.cybertruck.kicker}</p><h2 className="reveal headline-reveal">{cybertruckTitleLead}<br /><em>{cybertruckTitleEmphasis}</em></h2><p>{content.cybertruck.description}</p><label className="cybertruck-picker-label" htmlFor="cybertruck-colour">{content.cybertruck.surfaceColour} <span>{selectedColourName}</span></label><input id="cybertruck-colour" className="cybertruck-color-picker" type="color" value={selectedColour} onChange={event => setSelectedColour(event.target.value.toUpperCase())} /><div className="cybertruck-swatches" aria-label={content.cybertruck.colourChoicesLabel}>{classicColours.map(colour => <button key={colour.id} type="button" className={selectedColour === colour.hex ? 'is-selected' : ''} aria-label={content.specValues[colour.name] || colour.name} title={content.specValues[colour.name] || colour.name} style={{ '--swatch': colour.hex }} onClick={() => setSelectedColour(colour.hex)} />)}</div></div><CybertruckViewer colour={selectedColour} /></section>}{category.slug === 'translucent-film' ? info.series.map(([name], index) => { const groupItems = items.filter(item => item.group === name); const seriesItems = groupItems.slice(0, 1).map(({ color, illustrativeColor, ...item }) => ({ ...item, model: name === 'SF6000 Series' ? 'SF6000 Series' : 'SF9000 Series' })); return seriesItems.length > 0 && <section key={name} className="translucent-series reveal"><h2 className="container reveal headline-reveal">{content.categories[category.slug].series[index].name}</h2><ProductTable items={seriesItems} /></section>; }) : <>{items.length > 0 && <ProductTable items={items} />}</>}</>}<div className="detail-next category-back reveal"><a href="#products">← {t('allFamilies')}</a></div></main>;
 }
 
 function App() {

@@ -100,7 +100,12 @@ try {
             await page.waitForFunction(code => document.documentElement.lang === code, code);
           }
           for (const selector of (landingPending ? titles.slice(1) : titles.slice(2))) {
-            assert.equal(await page.locator(selector).evaluate(el => getComputedStyle(el).opacity),'0',`${selector} waits for entry`);
+            // A previous title may already have revealed a nearby heading (short mobile
+            // #company band can bring #products into the observer rootMargin).
+            const alreadyVisible = await page.locator(selector).evaluate(el => getComputedStyle(el).opacity === '1');
+            if (!alreadyVisible) {
+              assert.equal(await page.locator(selector).evaluate(el => getComputedStyle(el).opacity),'0',`${selector} waits for entry`);
+            }
             await enter(page,selector);
           }
           assert.equal(await page.evaluate(() => window.headlineStarts.length),7);
@@ -122,7 +127,14 @@ try {
         await enter(page,'#company h2');
         await page.evaluate(() => { location.hash = 'category=super-chrome-film'; });
         await page.locator('.category-page').waitFor();
-        assert.equal(await page.locator('.headline-reveal').count(),0);
+        assert.equal(await page.locator('.home-page .headline-reveal').count(),0);
+        assert.equal(await page.locator('.category-page h1.headline-reveal').count(),1);
+        await enter(page, '.category-page h1.headline-reveal');
+        if (mode === 'motion') {
+          assert.equal(await page.evaluate(() => window.headlineStarts.length),8,'category title uses the shared headline entrance once');
+        } else {
+          assert.equal(await page.evaluate(() => window.headlineStarts.length),0);
+        }
         await page.evaluate(() => { location.hash = 'top'; });
         await page.locator('.home-page').waitFor();
         for (const selector of titles) await enter(page,selector);

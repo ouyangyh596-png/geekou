@@ -47,14 +47,14 @@ export default function PPFSeries({ series }) {
     <div className="ppf-series-cards" role="radiogroup" aria-label={content.navigation.families}>
       {seriesIds.map((id, index) => <button key={id} ref={node => { cards.current[index] = node; }} type="button" role="radio"
         aria-checked={selected === id} aria-controls="ppf-detail" tabIndex={selected === id ? 0 : -1}
-        className="ppf-series-card" onClick={event => select(id, event.detail > 0)} onKeyDown={event => onKeyDown(event, index)}>
+        className="ppf-series-card reveal" onClick={event => select(id, event.detail > 0)} onKeyDown={event => onKeyDown(event, index)}>
         <span className="ppf-series-name">{copy.series[index].name}</span>
         <span className="ppf-series-hint">{copy.series[index].description}</span>
         <span className="ppf-series-check" aria-hidden="true">{selected === id ? '✓' : ''}</span>
       </button>)}
     </div>
-    <section className="ppf-detail" id="ppf-detail" aria-labelledby="ppf-detail-heading">
-      <h2 id="ppf-detail-heading" ref={heading}>{title}</h2>
+    <section className="ppf-detail reveal" id="ppf-detail" aria-labelledby="ppf-detail-heading">
+      <h2 id="ppf-detail-heading" className="reveal headline-reveal" ref={heading}>{title}</h2>
       {selected === 'colored' ? <>
         <ul className="ppf-subtypes">{copy.series[2].description.split(' · ').map(name => <li key={name}><h3>{name}</h3></li>)}</ul>
         <p className="ppf-pending" role="status">{copy.pendingInfo}</p>
