@@ -1,5 +1,6 @@
 import { BODY_LIMIT_BYTES, validateInquiry } from '../server/request-validation.mjs'
 import { isMailConfigured, MAIL_NOT_CONFIGURED, sendInquiryMail } from './mail.mjs'
+import { storeFromEnv } from './store.mjs'
 
 export const METHOD_NOT_ALLOWED = 'Method not allowed.'
 export const HONEYPOT_FIELD = 'website'
@@ -43,18 +44,37 @@ export async function processInquiry(data, env = {}, options = {}) {
   const validation = validateInquiry(data)
   if (!validation.ok) return { status: 400, body: { ok: false, error: validation.error } }
 
-  if (!isMailConfigured(env, options)) {
+  const store = storeFromEnv(env, options)
+  let saved = null
+  if (store) {
+    try {
+      saved = await store.save(validation.value)
+    } catch {
+      return { status: 502, body: { ok: false, error: 'Unable to save the inquiry. Please try again later.' } }
+    }
+  }
+
+  const mailConfigured = isMailConfigured(env, options)
+  if (mailConfigured) {
+    try {
+      await sendInquiryMail(validation.value, env, options)
+    } catch (error) {
+      if (saved) {
+        const body = { ok: true }
+        if (saved.id) body.id = saved.id
+        return { status: 201, body }
+      }
+      const status = Number(error?.status) || 502
+      const message = status === 503 && error?.message ? error.message : 'Unable to send the inquiry email. Please try again later.'
+      return { status, body: { ok: false, error: message } }
+    }
+  } else if (!saved) {
     return { status: 503, body: { ok: false, error: options.mailError || MAIL_NOT_CONFIGURED } }
   }
 
-  try {
-    await sendInquiryMail(validation.value, env, options)
-    return { status: 201, body: { ok: true } }
-  } catch (error) {
-    const status = Number(error?.status) || 502
-    const message = status === 503 && error?.message ? error.message : 'Unable to send the inquiry email. Please try again later.'
-    return { status, body: { ok: false, error: message } }
-  }
+  const body = { ok: true }
+  if (saved?.id) body.id = saved.id
+  return { status: 201, body }
 }
 
 export async function readJsonBody(request) {

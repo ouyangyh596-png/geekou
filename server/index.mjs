@@ -5,12 +5,17 @@ import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
 import { getAdminToken, isAuthorizedToken } from './admin-auth.mjs'
 import { getRateLimitKey } from './client-ip.mjs'
-import { BODY_LIMIT_BYTES, validateInquiry } from './request-validation.mjs'
-import { handleInquiryRequest } from '../inquiry/handler.mjs'
+import { BODY_LIMIT_BYTES } from './request-validation.mjs'
+import { handleInquiryRequest, processInquiry } from '../inquiry/handler.mjs'
+import { createSqliteStore } from '../inquiry/store.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const distRoot = resolve(root, 'dist')
-const dbPath = resolve(root, 'server/data/sofine.db')
+const dbPath = resolve(
+  process.env.INQUIRY_DB_PATH
+    ? process.env.INQUIRY_DB_PATH
+    : resolve(root, 'server/data/sofine.db')
+)
 const isProduction = process.env.NODE_ENV === 'production'
 const trustProxy = process.env.TRUST_PROXY === '1'
 const adminToken = getAdminToken(process.env)
@@ -21,11 +26,7 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT m
 
 mkdirSync(dirname(dbPath), { recursive: true })
 const db = new DatabaseSync(dbPath)
-db.exec(`CREATE TABLE IF NOT EXISTS inquiries (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT, subject TEXT NOT NULL,
-  message TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', created_at TEXT NOT NULL
-)`)
+const store = createSqliteStore(db)
 
 const contentTypes = {
   '.css': 'text/css; charset=utf-8',
@@ -186,30 +187,26 @@ const server = createServer(async (req, res) => {
       const request = await toWebRequest(req, url)
       const response = await handleInquiryRequest(request, process.env, {
         isRateLimited: () => false,
-        smtpAvailable: true
+        smtpAvailable: true,
+        store
       })
       return sendWebResponse(res, response)
     }
     if (req.method === 'POST' && url.pathname === '/api/inquiries') {
       if (isInquiryRateLimited(req)) return json(res, 429, { ok: false, error: 'Too many inquiry attempts. Please try again later.' })
       const data = await readBody(req)
-      const validation = validateInquiry(data)
-      if (!validation.ok) return json(res, 400, { ok: false, error: validation.error })
-      const { name, email, phone, subject, message } = validation.value
-      const result = db.prepare('INSERT INTO inquiries (name,email,phone,subject,message,created_at) VALUES (?,?,?,?,?,?)')
-        .run(name, email, phone, subject, message, new Date().toISOString())
-      return json(res, 201, { ok: true, id: Number(result.lastInsertRowid) })
+      const result = await processInquiry(data, process.env, { store, smtpAvailable: true })
+      return json(res, result.status, result.body)
     }
     if (req.method === 'GET' && url.pathname === '/api/inquiries') {
       if (!authorized(req)) return json(res, 401, { ok: false, error: 'Unauthorized' })
-      return json(res, 200, { ok: true, inquiries: db.prepare('SELECT * FROM inquiries ORDER BY id DESC').all() })
+      return json(res, 200, { ok: true, inquiries: await store.list() })
     }
     const match = url.pathname.match(/^\/api\/inquiries\/(\d+)$/)
     if (req.method === 'PATCH' && match) {
       if (!authorized(req)) return json(res, 401, { ok: false, error: 'Unauthorized' })
       const data = await readBody(req)
-      const status = ['new', 'read', 'replied', 'archived'].includes(data.status) ? data.status : 'new'
-      db.prepare('UPDATE inquiries SET status=? WHERE id=?').run(status, Number(match[1]))
+      await store.updateStatus(match[1], data.status)
       return json(res, 200, { ok: true })
     }
     if (url.pathname.startsWith('/api/')) return json(res, 404, { ok: false, error: 'Not found' })

@@ -22,6 +22,27 @@ assert.equal(unconfigured.status, 503)
 assert.equal(unconfigured.body.ok, false)
 assert.equal(unconfigured.body.error, MAIL_NOT_CONFIGURED)
 
+const saved = []
+const stored = await processInquiry(valid, {}, {
+  store: {
+    async save(inquiry) {
+      saved.push(inquiry)
+      return { id: 17 }
+    }
+  }
+})
+assert.equal(stored.status, 201)
+assert.deepEqual(stored.body, { ok: true, id: 17 })
+assert.equal(saved.length, 1)
+assert.equal(saved[0].email, valid.email)
+
+const savedAfterMailFail = await processInquiry(valid, { RESEND_API_KEY: 're_test', MAIL_FROM: 'SO-FINE <noreply@example.com>' }, {
+  store: { async save() { return { id: 18 } } },
+  fetch: async () => new Response('nope', { status: 401 })
+})
+assert.equal(savedAfterMailFail.status, 201)
+assert.deepEqual(savedAfterMailFail.body, { ok: true, id: 18 })
+
 const honeypot = await processInquiry({ ...valid, website: 'https://spam.example' }, {})
 assert.deepEqual(honeypot, { status: 201, body: { ok: true } })
 
@@ -86,4 +107,4 @@ assert.match(main, /fetch\('\/api\/inquiry', \{ method: 'POST'/)
 assert.match(main, /className="inquiry-honeypot"/)
 assert.doesNotMatch(main, /fetch\('\/api\/inquiries', \{ method: 'POST'/)
 
-console.log('Portable inquiry handler, mail configuration and form wiring passed')
+console.log('Portable inquiry handler, store, mail configuration and form wiring passed')

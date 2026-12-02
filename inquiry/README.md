@@ -12,9 +12,11 @@ The core logic lives in `handler.mjs` and `mail.mjs`. It uses the standard `Requ
 - Fields: `name`, `email`, `phone` (optional), `subject`, `message`
 - Honeypot: ignore or leave empty `website`
 
-Success: `201 {"ok":true}`  
+Success: `201 {"ok":true,"id":...}` when the inquiry is stored and/or mailed.  
 Validation error: `400 {"ok":false,"error":"..."}`  
-Mail not configured: `503 {"ok":false,"error":"Inquiry mail is not configured. ..."}`
+If no store and no mail are configured: `503 {"ok":false,"error":"Inquiry mail is not configured. ..."}`
+
+Submissions are saved to the local SQLite database (or Cloudflare D1 when `DB` is bound) first. Mail is optional: if a store is available, a missing mail setup does not fail the request. The inbox is `GET /api/inquiries` (header `x-admin-token`) and the admin page is `#admin`.
 
 ## Environment
 
@@ -24,6 +26,8 @@ Set one mail path:
 - or `SMTP_HOST`, `SMTP_PORT` (default 587), `SMTP_USER`, `SMTP_PASS`, and `MAIL_FROM`
 
 Optional: `MAIL_TO` (defaults to `admin@so-fine.com.cn`).
+
+For Cloudflare Pages, bind a D1 database as `DB` and set `SOFINE_ADMIN_TOKEN`. For the Node server, inquiries are stored in `server/data/sofine.db` (or `INQUIRY_DB_PATH`).
 
 SMTP uses Node's `net`/`tls` (`smtp-node.mjs`) and is available from the Node entry. On Cloudflare Pages, use Resend.
 

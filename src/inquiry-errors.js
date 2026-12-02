@@ -1,4 +1,4 @@
-const safeError = /^(?:Invalid inquiry payload\.|Please complete all required fields\.|Please provide a valid email address\.|Request body is too large\.|Too many inquiry attempts\. Please try again later\.|Method not allowed\.|Inquiry mail is not configured\. Set RESEND_API_KEY or SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM, and MAIL_TO\.|SMTP sending requires a Node server\. Set RESEND_API_KEY for this host\.|Unable to send the inquiry email\. Please try again later\.|(?:name|email|phone|subject|message) must be (?:text\.|\d+ characters or fewer\.))$/
+const safeError = /^(?:Invalid inquiry payload\.|Please complete all required fields\.|Please provide a valid email address\.|Request body is too large\.|Too many inquiry attempts\. Please try again later\.|Method not allowed\.|Inquiry mail is not configured\. Set RESEND_API_KEY or SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM, and MAIL_TO\.|SMTP sending requires a Node server\. Set RESEND_API_KEY for this host\.|Unable to save the inquiry\. Please try again later\.|Unable to send the inquiry email\. Please try again later\.|(?:name|email|phone|subject|message) must be (?:text\.|\d+ characters or fewer\.))$/
 
 export function safeInquiryError(payload, fallback) {
   const error = typeof payload?.error === 'string' ? payload.error.trim() : ''
@@ -24,6 +24,7 @@ export function localizeInquiryError(error, language) {
     'Method not allowed.': '不支持该请求方法。',
     'Inquiry mail is not configured. Set RESEND_API_KEY or SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM, and MAIL_TO.': '询盘邮件尚未配置。请设置 RESEND_API_KEY，或设置 SMTP_HOST、SMTP_PORT、SMTP_USER、SMTP_PASS、MAIL_FROM 和 MAIL_TO。',
     'SMTP sending requires a Node server. Set RESEND_API_KEY for this host.': 'SMTP 发送需要 Node 服务器。请在此环境设置 RESEND_API_KEY。',
+    'Unable to save the inquiry. Please try again later.': '无法保存询盘，请稍后再试。',
     'Unable to send the inquiry email. Please try again later.': '无法发送询盘邮件，请稍后再试。'
   };
   const match = error.match(/^(name|email|phone|subject|message) must be (text\.|(\d+) characters or fewer\.)$/);
