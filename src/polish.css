@@ -689,3 +689,11 @@ html[lang="zh"] .home-page .tvc-showcase .tvc-copy h2, html[lang="zh"] .home-pag
 .category-back a:hover, .category-back a:focus-visible { color:var(--colour-navy); text-decoration-color:currentColor; }
 .category-back a:active { transform:translateY(1px); }
 @media(prefers-reduced-motion:reduce) { .category-back a { transition:none; } .category-back a:active { transform:none; } }
+
+/* Admin inquiry inbox: group by status so unread stays first and read sits below. */
+.inquiry-group { margin-top: 40px; }
+.inquiry-group:first-child { margin-top: 0; }
+.inquiry-group-title { display:flex; align-items:baseline; gap:12px; margin:0 0 4px; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--colour-navy); }
+.inquiry-group-title span { letter-spacing:0; text-transform:none; font-weight:500; color:var(--colour-muted); }
+.inquiry-group-read article, .inquiry-group-replied article { opacity:.78; }
+.inquiry-group-archived article { opacity:.6; }

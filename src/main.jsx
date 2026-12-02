@@ -156,6 +156,12 @@ function AdminPage() {
   const [token, setToken] = useState(() => localStorage.getItem('sofine-admin-token') ?? '');
   const [items, setItems] = useState([]);
   const [error, setError] = useState('');
+  const groups = [
+    { status: 'new', en: 'New', zh: '新咨询' },
+    { status: 'read', en: 'Read', zh: '已读' },
+    { status: 'replied', en: 'Replied', zh: '已回复' },
+    { status: 'archived', en: 'Archived', zh: '已归档' }
+  ];
   const load = async () => {
     if (!token.trim()) {
       setError(label('Enter an admin token.', '请输入管理员令牌。'));
@@ -173,11 +179,35 @@ function AdminPage() {
     await fetch('/api/inquiries/' + id, { method: 'PATCH', headers: { 'Content-Type': 'application/json', 'x-admin-token': token }, body: JSON.stringify({ status }) });
     load();
   };
+  const card = item => <article key={item.id}>
+    <div><small>{new Date(item.created_at).toLocaleString()}</small><h3>{item.subject}</h3><p>{item.message}</p></div>
+    <aside>
+      <b>{item.name}</b>
+      <a href={'mailto:' + item.email}>{item.email}</a>
+      <span>{item.phone}</span>
+      <select value={item.status} onChange={event => update(item.id, event.target.value)}>
+        <option value="new">{label('new', '新咨询')}</option>
+        <option value="read">{label('read', '已读')}</option>
+        <option value="replied">{label('replied', '已回复')}</option>
+        <option value="archived">{label('archived', '已归档')}</option>
+      </select>
+    </aside>
+  </article>;
   return <main className="admin-page"><Header /><div className="admin-inner">
     <p className="kicker">{label('INTERNAL CRM', '内部客户管理')}</p><h1>{label('Inquiry ', '咨询')}<em>{label('inbox.', '收件箱。')}</em></h1>
     <div className="admin-login"><input value={token} onChange={event => setToken(event.target.value)} placeholder={label('Admin token', '管理员令牌')} /><button onClick={load}>{label('Load inquiries', '加载咨询')}</button></div>
     {error && <p className="form-error">{error}</p>}
-    <div className="inquiry-list">{items.map(item => <article key={item.id}><div><small>{new Date(item.created_at).toLocaleString()}</small><h2>{item.subject}</h2><p>{item.message}</p></div><aside><b>{item.name}</b><a href={'mailto:' + item.email}>{item.email}</a><span>{item.phone}</span><select value={item.status} onChange={event => update(item.id, event.target.value)}><option value="new">{label('new', '新咨询')}</option><option value="read">{label('read', '已读')}</option><option value="replied">{label('replied', '已回复')}</option><option value="archived">{label('archived', '已归档')}</option></select></aside></article>)}{!items.length && !error && <p>{label('No inquiries yet.', '暂无咨询。')}</p>}</div>
+    <div className="inquiry-list">
+      {groups.map(group => {
+        const grouped = items.filter(item => item.status === group.status);
+        if (!grouped.length) return null;
+        return <section key={group.status} className={'inquiry-group inquiry-group-' + group.status}>
+          <h2 className="inquiry-group-title">{label(group.en, group.zh)} <span>{grouped.length}</span></h2>
+          {grouped.map(card)}
+        </section>;
+      })}
+      {!items.length && !error && <p>{label('No inquiries yet.', '暂无咨询。')}</p>}
+    </div>
   </div></main>;
 }
 
