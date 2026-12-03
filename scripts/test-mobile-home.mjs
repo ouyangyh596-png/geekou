@@ -31,13 +31,14 @@ for (const [width, coarse, expected] of [[390,false,true],[820,false,true],[821,
 }
 
 const { createHash } = await import('node:crypto');
-// Verify the approved filing link is the last line in the shared desktop/mobile footer.
-const filingLine = '<p className="icp-filing"><a href="https://beian.miit.gov.cn/">浙ICP备19002134号-1</a></p>';
-assert.ok(main.includes(filingLine + '</footer>'));
-assert.match(read('src/polish.css'), /\.contact footer \.icp-filing\s*\{[^}]*text-align\s*:\s*center/);
+// Verify that filing and copyright share the final centered, wrapping line.
+const copyrightLine = '<p className="copyright">© {new Date().getFullYear()} SO-FINE. {content.contact.copyright}</p>';
+const footerLegal = '<div className="footer-legal"><a className="icp-filing" href="https://beian.miit.gov.cn/">浙ICP备19002134号-1</a>' + copyrightLine + '</div>';
+assert.ok(main.includes(footerLegal + '</footer>'));
+assert.match(read('src/polish.css'), /\.contact footer \.footer-legal\s*\{[^}]*flex-wrap\s*:\s*wrap[^}]*justify-content\s*:\s*center/);
 
-// Ignore the approved filing line and the explicitly scoped headline-motion attributes; preserve the reviewed headquarters-image/no-caption baseline (2026-12-01).
-const baselineMain = main.replace(filingLine, '').replace('ref={homeRef} ', '').replaceAll('reveal headline-reveal', 'reveal').replace('landing-title reveal', 'landing-title');
+// Ignore the approved footer presentation and the explicitly scoped headline-motion attributes.
+const baselineMain = main.replace(footerLegal, copyrightLine).replace('ref={homeRef} ', '').replaceAll('reveal headline-reveal', 'reveal').replace('landing-title reveal', 'landing-title');
 const desktopMarkup = baselineMain.slice(baselineMain.indexOf('  return <main className={isMobile'), baselineMain.indexOf('\nfunction MaterialStory')).replace("className={isMobile ? 'home-page is-mobile' : 'home-page'}", 'className="home-page"').replace('<PPFLayerAnimation mobile={isMobile} />', '<PPFScrollSequence />');
 assert.equal(createHash('sha256').update(desktopMarkup).digest('hex'), 'e1dcb9efef420be2e407a3bc40dbda5f4d0ca98286c55f402d8ad2d2aea22ce6', 'desktop Home markup is byte-for-byte baseline');
 console.log('390/1280 device classification, resize cleanup and desktop markup baseline PASS');
