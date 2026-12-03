@@ -1,3 +1,4 @@
+import { useInquiryTurnstile } from './use-inquiry-turnstile.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Layers, Factory, FlaskConical, Workflow, ScanLine, GraduationCap, ArrowUpRight, ArrowLeft, ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
@@ -111,6 +112,13 @@ function ContactForm() {
   const { content, lang } = useLanguage();
   const contactDetails = englishContactDetails;
   const formRef = useRef(null);
+  const websiteKey = import.meta.env.VITE_WEB3FORMS_KEY?.trim();
+  const turnstileKey = import.meta.env.VITE_TURNSTILE_SITE_KEY?.trim();
+  const challenge = useInquiryTurnstile(turnstileKey, lang);
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [noticeFailed, setNoticeFailed] = useState(false);
+  const zh = lang === 'zh';
   useEffect(() => { for (const field of formRef.current?.elements || []) field.setCustomValidity?.(''); }, [lang]);
   const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '', website: '' });
   const [state, setState] = useState('idle');
@@ -118,25 +126,49 @@ function ContactForm() {
   const fallbackError = `${content.contact.errorPrefix} ${contactDetails.email}.`;
   const submit = async event => {
     event.preventDefault();
+    if (!privacyAccepted || (turnstileKey && !challenge.token)) return;
     setState('sending');
+    setNoticeFailed(false);
     setError('');
     try {
-      const response = await fetch('/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) });
+      const response = await fetch('/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, privacyAccepted, turnstileToken: challenge.token }) });
       if (!response.ok) {
         setError(await readInquiryError(response, fallbackError));
         setState('error');
         return;
       }
+      const saved = await response.json();
+      if (websiteKey && Number.isInteger(saved.id) && saved.id > 0) {
+        try {
+          const notice = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            redirect: 'error',
+            signal: AbortSignal.timeout(5000),
+            body: JSON.stringify({
+              access_key: websiteKey, from_name: 'SO-FINE Website',
+              name: form.name, email: form.email,
+              subject: `Website inquiry: ${form.subject}`, message: form.message
+            })
+          });
+          setNoticeFailed(!notice.ok || (await notice.json()).success !== true);
+        } catch {
+          setNoticeFailed(true);
+        }
+      }
+      setPrivacyAccepted(false);
       setState('sent');
       setForm({ name: '', email: '', phone: '', subject: '', message: '', website: '' });
     } catch {
       setError(fallbackError);
       setState('error');
+    } finally {
+      if (turnstileKey) challenge.reset();
     }
   };
   return <form ref={formRef} className="inquiry-form" onSubmit={submit} onInvalid={event => {
     if (lang === 'zh') event.target.setCustomValidity(event.target.validity.typeMismatch ? '请输入有效的电子邮箱地址。' : '请填写此项。');
-  }} onInput={event => event.target.setCustomValidity('')}>
+  }} onInput={event => event.target.setCustomValidity?.('')}>
     <div className="form-heading"><span className="kicker">{content.contact.formKicker}</span><p>{content.contact.formIntroduction}</p></div>
     <div className="form-grid">
       <label>{content.contact.nameLabel}<input required maxLength="120" value={form.name} onChange={event => setForm({ ...form, name: event.target.value })} /></label>
@@ -146,7 +178,26 @@ function ContactForm() {
     </div>
     <label className="inquiry-honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={event => setForm({ ...form, website: event.target.value })} /></label>
     <label>{content.contact.messageLabel}<textarea required rows="4" maxLength="5000" value={form.message} onChange={event => setForm({ ...form, message: event.target.value })} /></label>
-    <div className="form-actions"><button type="submit" disabled={state === 'sending'}>{state === 'sending' ? content.contact.sendingLabel : content.contact.sendLabel} <ArrowUpRight size={16} /></button>{state === 'sent' && <span className="form-success">{content.contact.successMessage}</span>}{state === 'error' && <span className="form-error">{localizeInquiryError(error || fallbackError, lang)}</span>}</div>
+    <div className="form-actions inquiry-actions">
+      <button type="submit" disabled={state === 'sending' || Boolean(turnstileKey && !challenge.token)}>{state === 'sending' ? content.contact.sendingLabel : content.contact.sendLabel} <ArrowUpRight size={16} /></button>
+      <div className="inquiry-privacy">
+        <label className="inquiry-consent"><input type="checkbox" required checked={privacyAccepted} onChange={event => setPrivacyAccepted(event.target.checked)} />{zh ? '我已阅读并同意询盘隐私政策' : 'I have read and agree to the inquiry privacy policy'}</label>
+        <button className="inquiry-privacy-link" type="button" aria-expanded={privacyOpen} aria-controls="inquiry-privacy-details" onClick={() => setPrivacyOpen(!privacyOpen)}>{zh ? '查看说明' : 'Privacy notice'}</button>
+      </div>
+      {turnstileKey && <div className="inquiry-verification"><div ref={challenge.container} />{challenge.failed && <span className="form-error" role="status">{zh ? '人机验证未能加载，请刷新页面后重试。' : 'Security check could not load. Please refresh and try again.'}</span>}</div>}
+    </div>
+    <div className="inquiry-result" aria-live="polite">
+      {state === 'sent' && <span className="form-success">{noticeFailed ? (zh ? '询盘已保存，邮件通知暂未发出。请勿重复提交。' : 'Your inquiry was saved, but the email notification could not be sent. Please do not resubmit.') : content.contact.successMessage}</span>}
+      {state === 'error' && <span className="form-error">{localizeInquiryError(error || fallbackError, lang)}</span>}
+    </div>
+    <div id="inquiry-privacy-details" className="inquiry-privacy-details" hidden={!privacyOpen}>
+      {zh ? 'SO-FINE 使用你填写的姓名、电子邮箱、可选电话、主题和留言来处理及回复询盘。询盘保存在 Cloudflare 网站后台。' : 'SO-FINE uses your name, email address, optional phone number, subject and message to handle and respond to your inquiry. Your inquiry is stored in the website’s Cloudflare backend.'}
+      {websiteKey && (zh ? ' 我们会通过 Web3Forms 将你的姓名、电子邮箱、主题和留言发送至我们的企业邮箱，电话不会发送给 Web3Forms。Web3Forms 也会保留提交副本。' : ' We use Web3Forms to send your name, email address, subject and message to our company inbox. We do not send your phone number to Web3Forms. Web3Forms also retains a copy of those submission details.')}
+      {' '}<a href={zh ? '/privacy.html#zh' : '/privacy.html'} target="_blank" rel="noopener noreferrer">{zh ? '查看完整隐私政策' : 'Read the full privacy policy'}</a>{zh ? '。' : '.'}
+      {websiteKey && <> <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">{zh ? 'Web3Forms 隐私政策' : 'Web3Forms privacy policy'}</a>{zh ? '。' : '.'}</>}
+      {turnstileKey && (zh ? ' 我们使用 Cloudflare Turnstile 防止垃圾提交。' : ' We use Cloudflare Turnstile to prevent automated submissions.')}
+      {' '}{zh ? '如有疑问，请联系' : ' For questions, contact'} <a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>{zh ? '。' : '.'}
+    </div>
   </form>;
 }
 

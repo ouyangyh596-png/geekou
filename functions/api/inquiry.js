@@ -11,7 +11,7 @@ export function onRequestOptions() {
 }
 
 export function onRequestPost(context) {
-  return handleInquiryRequest(context.request, context.env, { clientKey: clientKey(context.request) })
+  return handleInquiryRequest(context.request, context.env, { clientKey: clientKey(context.request), requirePrivacy: true })
 }
 
 export function onRequest() {

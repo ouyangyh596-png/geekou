@@ -1,6 +1,7 @@
 import { BODY_LIMIT_BYTES, validateInquiry } from '../server/request-validation.mjs'
 import { isMailConfigured, MAIL_NOT_CONFIGURED, sendInquiryMail } from './mail.mjs'
 import { storeFromEnv } from './store.mjs'
+import { PRIVACY_REQUIRED, verifyInquiryTurnstile } from './turnstile.mjs'
 
 export const METHOD_NOT_ALLOWED = 'Method not allowed.'
 export const HONEYPOT_FIELD = 'website'
@@ -115,6 +116,16 @@ export async function handleInquiryRequest(request, env = {}, options = {}) {
     data = await readJsonBody(request)
   } catch (error) {
     return jsonResponse(error.status || 400, { ok: false, error: error.message || 'Invalid JSON.' })
+  }
+
+  if (!honeypotFilled(data)) {
+    if (options.requirePrivacy && data?.privacyAccepted !== true) {
+      return jsonResponse(400, { ok: false, error: PRIVACY_REQUIRED })
+    }
+    const challenge = await verifyInquiryTurnstile(data?.turnstileToken, env, {
+      ...options, expectedHostname: new URL(request.url).hostname
+    })
+    if (challenge) return jsonResponse(challenge.status, { ok: false, error: challenge.error })
   }
 
   const result = await processInquiry(data, env, options)

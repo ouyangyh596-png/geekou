@@ -79,6 +79,45 @@ const request = body => new Request('https://so-fine.local/api/inquiry', {
   body: JSON.stringify(body)
 })
 
+const calls = []
+const protectedEnv = { TURNSTILE_SECRET_KEY: 'mock_turnstile_secret' }
+const validProtected = { ...valid, privacyAccepted: true, turnstileToken: 'mock_token' }
+const protectedOptions = {
+  requirePrivacy: true,
+  isRateLimited: () => false,
+  store: { async save() { calls.push('save'); return { id: 52 } } },
+  verifyFetch: async (url, options) => {
+    calls.push('verify')
+    assert.equal(url, 'https://challenges.cloudflare.com/turnstile/v0/siteverify')
+    assert.equal(options.body.get('secret'), 'mock_turnstile_secret')
+    assert.equal(options.body.get('response'), 'mock_token')
+    return Response.json({ success: true, action: 'inquiry', hostname: 'so-fine.local' })
+  }
+}
+assert.equal((await handleInquiryRequest(request(valid), protectedEnv, protectedOptions)).status, 400)
+assert.equal((await handleInquiryRequest(request({ ...valid, privacyAccepted: true }), protectedEnv, protectedOptions)).status, 400)
+assert.equal((await handleInquiryRequest(request(validProtected), { SOFINE_REQUIRE_TURNSTILE: 'true' }, protectedOptions)).status, 503)
+assert.deepEqual(calls, [])
+for (const response of [
+  { success: false },
+  { success: true, action: 'other-form', hostname: 'so-fine.local' },
+  { success: true, action: 'inquiry', hostname: 'other.example' }
+]) {
+  const refused = await handleInquiryRequest(request(validProtected), protectedEnv, {
+    ...protectedOptions, verifyFetch: async () => Response.json(response)
+  })
+  assert.equal(refused.status, 400)
+}
+const unavailable = await handleInquiryRequest(request(validProtected), protectedEnv, {
+  ...protectedOptions, verifyFetch: async () => { throw new Error('offline') }
+})
+assert.equal(unavailable.status, 503)
+assert.deepEqual(calls, [])
+const protectedSuccess = await handleInquiryRequest(request(validProtected), protectedEnv, protectedOptions)
+assert.equal(protectedSuccess.status, 201)
+assert.deepEqual(await protectedSuccess.json(), { ok: true, id: 52 })
+assert.deepEqual(calls, ['verify', 'save'])
+
 const httpUnconfigured = await handleInquiryRequest(request(valid), {})
 assert.equal(httpUnconfigured.status, 503)
 assert.deepEqual(await httpUnconfigured.json(), { ok: false, error: MAIL_NOT_CONFIGURED })
