@@ -124,6 +124,20 @@ const protectedSuccess = await handleInquiryRequest(request(validProtected), pro
 assert.equal(protectedSuccess.status, 201)
 assert.deepEqual(await protectedSuccess.json(), { ok: true, id: 52 })
 assert.deepEqual(calls, ['verify', 'save'])
+const originalFetch = globalThis.fetch
+try {
+  globalThis.fetch = async function () {
+    assert.equal(this, globalThis, 'Workers fetch needs its global receiver')
+    return Response.json({success: false, 'error-codes': ['invalid-input-response']}, {status: 400})
+  }
+  const refused = await handleInquiryRequest(request(validProtected), protectedEnv, {
+    ...protectedOptions, verifyFetch: undefined
+  })
+  assert.equal(refused.status, 400)
+} finally {
+  globalThis.fetch = originalFetch
+}
+
 
 const httpUnconfigured = await handleInquiryRequest(request(valid), {})
 assert.equal(httpUnconfigured.status, 503)

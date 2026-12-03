@@ -16,7 +16,8 @@ export async function verifyInquiryTurnstile(token, env, options) {
   }
   if (typeof token !== 'string' || !token || token.length > 2048) return {status: 400, error: TURNSTILE_REQUIRED}
   try {
-    const response = await (options.verifyFetch || globalThis.fetch)('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    const verifyFetch = options.verifyFetch || ((url, init) => globalThis.fetch(url, init))
+    const response = await verifyFetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({secret, response: token}),
