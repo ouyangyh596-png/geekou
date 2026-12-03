@@ -17,14 +17,25 @@ export async function verifyInquiryTurnstile(token, env, options) {
   if (typeof token !== 'string' || !token || token.length > 2048) return {status: 400, error: TURNSTILE_REQUIRED}
   try {
     const verifyFetch = options.verifyFetch || ((url, init) => globalThis.fetch(url, init))
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), 5000)
     const response = await verifyFetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({secret, response: token}),
-      redirect: 'error',
-      signal: AbortSignal.timeout(5000)
-    })
-    const result = await response.json()
+      // Do not forward the private key on redirects. Older Pages runtimes lack redirect: 'error'.
+      redirect: 'manual',
+      signal: controller.signal
+    }).then(async response => ({
+      status: response.status,
+      ok: response.ok,
+      result: response.status >= 300 && response.status < 400 ? null : await response.json()
+    })).finally(() => clearTimeout(timeout))
+    if (response.result === null) {
+      console.warn('Inquiry verification: unexpected redirect', response.status)
+      return {status: 503, error: TURNSTILE_UNAVAILABLE}
+    }
+    const {result} = response
     const codes = Array.isArray(result['error-codes']) ? result['error-codes'] : []
     const serviceCode = codes.find(code => serviceErrors.has(code))
     if (serviceCode || (!response.ok && !(response.status === 400 && codes.some(code => retryableTokenErrors.has(code))))) {
@@ -36,7 +47,7 @@ export async function verifyInquiryTurnstile(token, env, options) {
     }
     return null
   } catch (error) {
-    console.warn('Inquiry verification: provider request failed', error?.name === 'TimeoutError' ? 'timeout' : 'request-error')
+    console.warn('Inquiry verification: provider request failed', error?.name === 'AbortError' ? 'timeout' : 'request-error')
     return {status: 503, error: TURNSTILE_UNAVAILABLE}
   }
 }

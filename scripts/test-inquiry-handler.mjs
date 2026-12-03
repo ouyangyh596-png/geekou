@@ -90,6 +90,7 @@ const protectedOptions = {
     calls.push('verify')
     assert.equal(url, 'https://challenges.cloudflare.com/turnstile/v0/siteverify')
     assert.equal(options.headers['Content-Type'], 'application/json')
+    assert.equal(options.redirect, 'manual')
     assert.deepEqual(JSON.parse(options.body), {secret: 'mock_turnstile_secret', response: 'mock_token'})
     return Response.json({ success: true, action: 'inquiry', hostname: 'so-fine.local' })
   }
@@ -115,6 +116,11 @@ for (const [code, expected] of [['invalid-input-secret', 503], ['invalid-input-r
   })
   assert.equal(rejected.status, expected)
 }
+const redirected = await handleInquiryRequest(request(validProtected), protectedEnv, {
+  ...protectedOptions,
+  verifyFetch: async () => new Response(null, {status: 302, headers: {Location: 'https://example.com/'}})
+})
+assert.equal(redirected.status, 503)
 const unavailable = await handleInquiryRequest(request(validProtected), protectedEnv, {
   ...protectedOptions, verifyFetch: async () => { throw new Error('offline') }
 })
