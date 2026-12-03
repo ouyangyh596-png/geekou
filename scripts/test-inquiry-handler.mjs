@@ -89,8 +89,8 @@ const protectedOptions = {
   verifyFetch: async (url, options) => {
     calls.push('verify')
     assert.equal(url, 'https://challenges.cloudflare.com/turnstile/v0/siteverify')
-    assert.equal(options.body.get('secret'), 'mock_turnstile_secret')
-    assert.equal(options.body.get('response'), 'mock_token')
+    assert.equal(options.headers['Content-Type'], 'application/json')
+    assert.deepEqual(JSON.parse(options.body), {secret: 'mock_turnstile_secret', response: 'mock_token'})
     return Response.json({ success: true, action: 'inquiry', hostname: 'so-fine.local' })
   }
 }
@@ -107,6 +107,13 @@ for (const response of [
     ...protectedOptions, verifyFetch: async () => Response.json(response)
   })
   assert.equal(refused.status, 400)
+}
+for (const [code, expected] of [['invalid-input-secret', 503], ['invalid-input-response', 400], ['timeout-or-duplicate', 400]]) {
+  const rejected = await handleInquiryRequest(request(validProtected), protectedEnv, {
+    ...protectedOptions,
+    verifyFetch: async () => Response.json({success: false, 'error-codes': [code]}, {status: 400})
+  })
+  assert.equal(rejected.status, expected)
 }
 const unavailable = await handleInquiryRequest(request(validProtected), protectedEnv, {
   ...protectedOptions, verifyFetch: async () => { throw new Error('offline') }
