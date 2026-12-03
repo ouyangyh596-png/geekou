@@ -383,6 +383,8 @@ p { line-height:1.6; }
 .contact-company:not(.contact-methods) { display:grid; grid-template-rows:subgrid; grid-row:1 / span 2; align-items:start; }
 .contact-methods { display:flex; flex-direction:column; gap:8px; grid-row:1 / span 2; }
 .copyright { margin:48px 0 0; font-size:14px; color:var(--colour-ink); }
+.contact footer .icp-filing { margin:16px 0 0; text-align:center; font-size:13px; line-height:1.5; }
+.contact footer .icp-filing a { display:inline-block; padding-block:4px; text-decoration:underline; text-underline-offset:0.18em; }
 @media(max-width:800px) { .contact-layout { grid-template-columns:1fr; gap:48px; } .contact-companies { grid-template-columns:1fr; grid-template-rows:auto; gap:32px; margin-top:64px; } .contact-company:not(.contact-methods),.contact-methods { display:flex; flex-direction:column; grid-row:auto; gap:16px; } .form-heading { flex-wrap:wrap; gap:16px; } .form-grid { grid-template-columns:1fr; gap:0; } }
 /* Category pages: no padded grey grid canvas and no missing-image shell. */
 .category-page-head { padding-block:128px 64px; gap:48px; align-items:center; }
