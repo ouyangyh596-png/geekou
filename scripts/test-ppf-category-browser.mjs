@@ -81,7 +81,7 @@ try {
         previousHeight = height;
       } else {
         assert.equal(await page.locator('.ppf-subtypes > li').count(), 3);
-        assert.match(text, lang === 'en' ? /Product information to be supplemented/ : /产品资料待补充/);
+        assert.match(text, lang === 'en' ? /Please contact us for detailed product information\./ : /产品资料待补充/);
         assert.equal(await page.locator('.ppf-detail table').count(), 0);
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

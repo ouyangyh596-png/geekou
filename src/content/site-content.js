@@ -123,7 +123,7 @@ export const englishSiteContent = {
         { name: 'Standard PPF', description: 'Glossy · Matte' },
         { name: 'Colored PPF', description: 'Solid Color · Metallic Finish · Carbon Fiber' }
       ],
-      pendingInfo: 'Product information to be supplemented.'
+      pendingInfo: 'Please contact us for detailed product information.'
     },
     'cast-wrap-vinyl': {
       displayName: 'Cast Wrap Vinyl',
